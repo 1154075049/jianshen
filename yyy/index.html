@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html data-page-node-id="GbFPDGyvuqhJartAwNG8U1" lang="zh-CN">
+<head data-page-node-id="3G1trYrkhDpsg1uONETThF">
+<script data-page-node-id="1NoFZyBZtFoLT2ilN18Vt6" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="pKMXrpP1oSekmqplcAsMDE" charset="UTF-8">
+<meta data-page-node-id="TnW3ijSFjghCQ8RIu3iWui" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="mRvyuLbrvczkYWcYYFH7QU" data-pnid-children="4318T6RkSZ0OlcTHUQG0Mc">肌动 TRAIN LAB · 按部位找训练动作</title>
+<style data-page-node-id="1aBOb9IKCSIPsyuxP9rQBD" data-pnid-children="krAboxO0msUqI73CyUM4Jz">
+:root{
+  --bg:#0a0c11; --bg2:#0e1118; --card:#151a24; --card2:#1b2230;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --tx:#f2f5fa; --tx2:#9aa6b8; --tx3:#66718a;
+  --hot:#ff5a36; --hot2:#ff8a4c; --gym:#5aa9ff; --home:#b9f24d;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased; line-height:1.6; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2;
+  background:
+    radial-gradient(700px 420px at 12% -8%, rgba(255,90,54,.16), transparent 70%),
+    radial-gradient(620px 400px at 92% 4%, rgba(90,169,255,.10), transparent 70%),
+    radial-gradient(900px 600px at 50% 100%, rgba(185,242,77,.045), transparent 70%);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:linear-gradient(to bottom,#000,transparent 70%);
+}
+::selection{background:rgba(255,90,54,.35)}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:9px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:40;background:rgba(10,12,17,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.5px;font-size:17px}
+.logo-mk{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--hot),#ff3d6e);display:grid;place-items:center;box-shadow:0 6px 22px rgba(255,90,54,.35)}
+.logo-mk svg{width:20px;height:20px}
+.logo small{display:block;font-size:10px;font-weight:600;letter-spacing:2.5px;color:var(--tx3);line-height:1}
+.nav-right{display:flex;align-items:center;gap:10px}
+.stat-pill{font-size:12px;color:var(--tx2);border:1px solid var(--line);padding:7px 13px;border-radius:99px;white-space:nowrap}
+.stat-pill b{color:var(--tx);font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--tx);padding:9px 16px;border-radius:11px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-family:inherit}
+.btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,var(--hot),#ff4b45);border:none;color:#fff;box-shadow:0 8px 24px rgba(255,90,54,.28)}
+.btn-primary:hover{box-shadow:0 10px 30px rgba(255,90,54,.45)}
+.btn .cnt{background:var(--hot);color:#fff;border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center;font-size:11px;padding:0 4px}
+
+/* ---------- hero ---------- */
+.hero{padding:74px 0 40px;text-align:center;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:2.6px;color:var(--home);border:1px solid rgba(185,242,77,.28);background:rgba(185,242,77,.06);padding:6px 15px;border-radius:99px;font-weight:700;margin-bottom:22px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--home);box-shadow:0 0 10px var(--home)}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.14;font-weight:850;letter-spacing:-1.5px}
+h1 .grad{background:linear-gradient(100deg,#ff8a4c,#ff4b45 45%,#ff7ab8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--tx2);font-size:15px;margin-top:16px;max-width:600px;margin-left:auto;margin-right:auto}
+.motivation{margin-top:16px;font-size:14px;color:#d9f39b;font-weight:650;letter-spacing:.4px;text-shadow:0 0 26px rgba(185,242,77,.22);min-height:22px}
+.searchbox{max-width:660px;margin:34px auto 0;position:relative}
+.searchbox .sicon{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--tx3)}
+#search{width:100%;height:62px;background:rgba(21,26,36,.92);border:1px solid var(--line2);border-radius:16px;color:var(--tx);font-size:16px;padding:0 118px 0 54px;outline:none;transition:.25s;font-family:inherit;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#search:focus{border-color:rgba(255,90,54,.65);box-shadow:0 0 0 4px rgba(255,90,54,.12),0 12px 40px rgba(0,0,0,.4)}
+#search::placeholder{color:#5b667c}
+.sbtn{position:absolute;right:8px;top:8px;height:46px;padding:0 20px;border:none;border-radius:11px;background:linear-gradient(135deg,var(--hot),#ff4b45);color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;transition:.2s}
+.sbtn:hover{filter:brightness(1.12)}
+.tags{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{font-size:12.5px;color:var(--tx2);background:rgba(255,255,255,.045);border:1px solid var(--line);padding:6px 14px;border-radius:99px;cursor:pointer;transition:.2s;font-family:inherit}
+.tag:hover{color:var(--tx);border-color:rgba(255,90,54,.5);background:rgba(255,90,54,.1)}
+.tag b{color:var(--hot2);font-weight:700}
+
+/* ---------- section head ---------- */
+section{padding:26px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.sec-head h2{font-size:22px;font-weight:800;letter-spacing:-.4px}
+.sec-head .hint{font-size:12.5px;color:var(--tx3)}
+.kicker{font-size:11px;letter-spacing:2px;color:var(--hot2);font-weight:700;margin-bottom:4px}
+
+/* ---------- parts ---------- */
+.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.part{
+  position:relative;overflow:hidden;text-align:left;cursor:pointer;
+  background:linear-gradient(150deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 16px 15px;transition:.25s;color:var(--tx);font-family:inherit;min-height:132px;
+}
+.part:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.part::after{content:"";position:absolute;right:-45px;top:-45px;width:140px;height:140px;border-radius:50%;background:var(--pc);opacity:.09;filter:blur(12px);transition:.3s}
+.part:hover::after{opacity:.2}
+.part.on{border-color:var(--pc);box-shadow:0 0 0 1px var(--pc),0 14px 36px rgba(0,0,0,.45)}
+.part.on::before{content:"✓";position:absolute;right:13px;top:12px;width:20px;height:20px;border-radius:50%;background:var(--pc);color:#0a0c11;font-size:12px;font-weight:900;display:grid;place-items:center;z-index:2}
+.part .pic{position:absolute;right:0;top:0;bottom:0;width:48%;height:100%;z-index:1;opacity:.92;overflow:hidden}
+.part .pic .demo-photo{width:100%;height:100%;object-fit:cover;object-position:center;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 36%);mask-image:linear-gradient(to right,transparent 0%,#000 36%)}
+.part h3{font-size:17px;font-weight:800;position:relative;z-index:2;max-width:55%;line-height:1.25}
+.part .en{font-size:9.5px;letter-spacing:1.8px;color:var(--pc);font-weight:700;position:relative;z-index:2}
+.part .ms{font-size:11.5px;color:var(--tx2);margin-top:5px;position:relative;z-index:2;max-width:55%}
+.part .num{position:relative;z-index:2;display:inline-block;margin-top:12px;font-size:11px;color:var(--tx2);background:rgba(255,255,255,.06);border:1px solid var(--line);padding:3px 9px;border-radius:99px}
+.part .num b{color:var(--pc)}
+
+/* ---------- toolbar ---------- */
+.result-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:8px 0 20px;padding:14px 16px;background:rgba(21,26,36,.6);border:1px solid var(--line);border-radius:14px}
+.result-title{font-size:16px;font-weight:750}
+.result-title span{color:var(--hot2)}
+.result-title em{font-style:normal;color:var(--tx3);font-size:12.5px;font-weight:500;margin-left:8px}
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.tdot{display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:middle;opacity:.9}
+.tab{border:none;background:transparent;color:var(--tx2);font-size:12.5px;font-weight:650;padding:7px 14px;border-radius:8px;cursor:pointer;font-family:inherit;transition:.2s;white-space:nowrap}
+.tab.on{background:rgba(255,255,255,.11);color:var(--tx)}
+.tab.on[data-t="gym"]{background:rgba(90,169,255,.18);color:#8cc5ff}
+.tab.on[data-t="home"]{background:rgba(185,242,77,.16);color:var(--home)}
+select.lvsel{background:rgba(0,0,0,.28);border:1px solid var(--line);color:var(--tx2);border-radius:11px;padding:9px 12px;font-size:12.5px;outline:none;font-family:inherit;cursor:pointer}
+select.lvsel option{background:#151a24;color:var(--tx)}
+
+/* ---------- exercise cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ex{
+  background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;cursor:pointer;transition:.25s;position:relative;display:flex;flex-direction:column;
+}
+.ex:hover{transform:translateY(-5px);border-color:var(--line2);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.ex-vis{height:158px;position:relative;display:grid;place-items:center;background:radial-gradient(120px 100px at 50% 55%,var(--glow),transparent 75%),linear-gradient(180deg,rgba(255,255,255,.028),transparent);border-bottom:1px solid var(--line)}
+.ex-vis .demo-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;z-index:0;opacity:.92;transition:transform .45s ease}
+.ex:hover .ex-vis .demo-photo{transform:scale(1.06)}
+.ex-vis .type,.ex-vis .part-tag{z-index:2}
+.ex-vis .type{position:absolute;left:13px;top:12px;font-size:10.5px;font-weight:800;letter-spacing:.5px;padding:5px 10px;border-radius:7px}
+.type.gym{background:rgba(90,169,255,.16);color:#8cc5ff;border:1px solid rgba(90,169,255,.3)}
+.type.home{background:rgba(185,242,77,.14);color:var(--home);border:1px solid rgba(185,242,77,.28)}
+.ex-vis .part-tag{position:absolute;right:13px;top:12px;font-size:10.5px;color:var(--tx2);background:rgba(0,0,0,.35);border:1px solid var(--line);padding:4px 9px;border-radius:7px}
+.fav{position:absolute;right:11px;bottom:11px;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:rgba(10,12,17,.7);color:var(--tx2);font-size:16px;cursor:pointer;display:grid;place-items:center;transition:.2s;z-index:3;line-height:1}
+.fav:hover{transform:scale(1.1);border-color:var(--hot);color:var(--hot)}
+.fav.on{color:var(--hot);border-color:rgba(255,90,54,.5);background:rgba(255,90,54,.12)}
+.ex-body{padding:16px 17px 17px;flex:1;display:flex;flex-direction:column}
+.ex-body h3{font-size:16px;font-weight:780;letter-spacing:-.2px;line-height:1.35}
+.ex-meta{display:flex;align-items:center;gap:10px;margin-top:7px;font-size:11.5px;color:var(--tx3);flex-wrap:wrap}
+.lv{display:inline-flex;align-items:center;gap:3px}
+.lv i{width:5px;height:5px;border-radius:50%;background:var(--tx3);display:inline-block}
+.lv i.f{background:var(--hot2)}
+.ex-eq{margin-top:11px;font-size:12px;color:var(--tx2);display:flex;gap:6px;align-items:flex-start}
+.ex-eq b{color:var(--tx3);font-weight:600;flex-shrink:0}
+.ex-main{margin-top:5px;font-size:12px;color:var(--tx2)}
+.ex-main b{color:var(--tx3);font-weight:600}
+.ex-foot{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--tx3)}
+.ex-foot .sets{color:var(--home);font-weight:700}
+.ex-foot .more{color:var(--hot2);font-weight:700}
+.empty{text-align:center;padding:70px 20px;border:1px dashed var(--line2);border-radius:var(--radius);color:var(--tx3)}
+.empty .big{font-size:38px;margin-bottom:10px}
+.empty h3{color:var(--tx2);font-size:16px;margin-bottom:6px}
+
+/* ---------- modal / drawer ---------- */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(4,6,10,.76);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:22px}
+.overlay.show{display:flex;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{width:min(860px,100%);max-height:88vh;overflow:auto;background:linear-gradient(160deg,#171d28,#10141d);border:1px solid var(--line2);border-radius:22px;box-shadow:0 30px 90px rgba(0,0,0,.7);animation:pop .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:translateY(18px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal-head{display:flex;gap:20px;padding:24px 26px;border-bottom:1px solid var(--line);position:relative}
+.m-pic{width:150px;height:150px;flex-shrink:0;border-radius:16px;display:grid;place-items:center;background:radial-gradient(90px 80px at 50% 50%,var(--glow),transparent 75%),rgba(255,255,255,.03);border:1px solid var(--line)}
+.m-pic .demo-photo{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.m-hd h2{font-size:24px;font-weight:820;letter-spacing:-.5px;padding-right:40px}
+.m-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.chip{font-size:11px;padding:5px 11px;border-radius:8px;border:1px solid var(--line);color:var(--tx2);background:rgba(255,255,255,.035)}
+.chip.gym{color:#8cc5ff;border-color:rgba(90,169,255,.3);background:rgba(90,169,255,.1)}
+.chip.home{color:var(--home);border-color:rgba(185,242,77,.3);background:rgba(185,242,77,.09)}
+.chip.pc{color:var(--pc);border-color:var(--pc);background:transparent}
+.m-close{position:absolute;right:18px;top:16px;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--tx2);font-size:17px;cursor:pointer;line-height:1}
+.m-close:hover{color:#fff;border-color:var(--hot)}
+.modal-body{padding:22px 26px 26px}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.info-box{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:13px;padding:13px 15px}
+.info-box .k{font-size:10.5px;letter-spacing:1.4px;color:var(--tx3);font-weight:700;margin-bottom:5px}
+.info-box .v{font-size:13.5px;color:var(--tx);font-weight:650}
+.info-box .v small{color:var(--tx2);font-weight:450;font-size:12px}
+.blk{margin-bottom:22px}
+.blk h4{font-size:13px;font-weight:800;letter-spacing:.5px;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.blk h4::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--hot)}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:9px 0 9px 38px;font-size:13.5px;color:var(--tx2);border-bottom:1px dashed var(--line)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:23px;height:23px;border-radius:7px;background:rgba(255,90,54,.14);color:var(--hot2);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.steps li b{color:var(--tx);font-weight:650}
+.note{display:flex;gap:11px;padding:13px 15px;border-radius:12px;font-size:13px;line-height:1.65;margin-bottom:10px}
+.note.ok{background:rgba(185,242,77,.07);border:1px solid rgba(185,242,77,.2);color:#d6f6a5}
+.note.no{background:rgba(255,90,54,.07);border:1px solid rgba(255,90,54,.2);color:#ffbda9}
+.note b{flex-shrink:0;font-weight:800}
+.m-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+/* plan */
+.plan-sec{margin-bottom:20px}
+.plan-sec h4{font-size:14px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:9px}
+.plan-sec h4 .dot{width:9px;height:9px;border-radius:3px;background:var(--pc)}
+table.plan{width:100%;border-collapse:collapse;font-size:13px}
+table.plan th{text-align:left;font-size:10.5px;letter-spacing:1.2px;color:var(--tx3);padding:9px 10px;border-bottom:1px solid var(--line2)}
+table.plan td{padding:10px;border-bottom:1px solid var(--line);color:var(--tx2)}
+table.plan td:first-child{color:var(--tx);font-weight:650}
+table.plan .tp{font-size:10px;padding:3px 8px;border-radius:6px;font-weight:700}
+table.plan .tp.gym{background:rgba(90,169,255,.14);color:#8cc5ff}
+table.plan .tp.home{background:rgba(185,242,77,.12);color:var(--home)}
+.plan-tip{font-size:12.5px;color:var(--tx2);background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:13px 15px;line-height:1.8}
+
+/* drawer */
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(400px,92vw);z-index:90;background:linear-gradient(160deg,#171d28,#0e1118);border-left:1px solid var(--line2);transform:translateX(102%);transition:.32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+.drawer.show{transform:none}
+.drawer-hd{padding:22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.drawer-hd h3{font-size:18px;font-weight:800}
+.drawer-bd{flex:1;overflow:auto;padding:16px 18px}
+.fav-item{display:flex;align-items:center;gap:12px;padding:12px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer;transition:.2s}
+.fav-item:hover{border-color:var(--line2);background:rgba(255,255,255,.07)}
+.fav-item .mini{width:48px;height:48px;border-radius:10px;background:radial-gradient(30px 30px at 50% 50%,var(--glow),transparent),rgba(255,255,255,.04);display:grid;place-items:center;flex-shrink:0}
+.fav-item .mini .demo-photo{width:100%;height:100%;object-fit:cover;border-radius:9px}
+.fav-item .txt{flex:1;min-width:0}
+.fav-item .txt b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fav-item .txt span{font-size:11px;color:var(--tx3)}
+.fav-item .del{border:none;background:transparent;color:var(--tx3);cursor:pointer;font-size:16px;padding:4px}
+.fav-item .del:hover{color:var(--hot)}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);z-index:120;background:#202838;border:1px solid var(--line2);color:var(--tx);padding:11px 20px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.28s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 34px;color:var(--tx3);font-size:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer b{color:var(--tx2)}
+
+@media(max-width:1000px){
+  .parts{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:52px 0 26px}
+  .stat-pill{display:none}
+  .grid,.parts{grid-template-columns:1fr}
+  .part{min-height:118px}
+  .m-grid{grid-template-columns:1fr}
+  .modal-head{flex-direction:column;padding:20px}
+  .m-pic{width:120px;height:120px}
+  .m-pic .demo-photo{width:100%;height:100%;border-radius:14px}
+  .m-hd h2{font-size:21px}
+  .modal-body{padding:18px}
+  .result-bar{padding:12px}
+  .filters{width:100%}
+  .tabs{flex:1}
+  .tab{flex:1;padding:7px 6px}
+  footer{flex-direction:column}
+}
+
+/* ==================== 页面切换 ==================== */
+.page-tabs{display:flex;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:4px;gap:3px;margin-left:auto;margin-right:4px}
+.page-tabs .ptab{border:none;background:transparent;color:var(--tx2);font-size:13px;font-weight:700;padding:8px 17px;border-radius:9px;cursor:pointer;font-family:inherit;transition:.2s;white-space:nowrap}
+.page-tabs .ptab:hover{color:var(--tx)}
+.page-tabs .ptab.on{background:linear-gradient(135deg,var(--hot),#ff4b45);color:#fff;box-shadow:0 6px 18px rgba(255,90,54,.28)}
+.view[hidden],#bmiResult[hidden]{display:none!important}
+
+/* ==================== BMI 输入 ==================== */
+.bmi-hero{padding:54px 0 8px;text-align:center}
+.bmi-hero .eyebrow{margin-bottom:16px}
+.bmi-hero h1{font-size:clamp(30px,5vw,50px)}
+.bmi-hero .sub{color:var(--tx2);font-size:15px;margin-top:14px;max-width:640px;margin-left:auto;margin-right:auto}
+.bmi-form{max-width:820px;margin:30px auto 0;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:13px;align-items:end;box-shadow:0 18px 50px rgba(0,0,0,.42)}
+.bmi-field{text-align:left;min-width:0}
+.bmi-field label{display:block;font-size:11px;letter-spacing:1px;color:var(--tx3);font-weight:700;margin-bottom:7px;padding-left:2px}
+.bmi-field input,.bmi-field select{width:100%;height:50px;background:rgba(0,0,0,.32);border:1px solid var(--line2);border-radius:11px;color:var(--tx);font-size:15px;padding:0 13px;outline:none;font-family:inherit;transition:.2s;font-variant-numeric:tabular-nums}
+.bmi-field input:focus,.bmi-field select:focus{border-color:rgba(255,90,54,.6);box-shadow:0 0 0 3px rgba(255,90,54,.12)}
+.bmi-field input::placeholder{color:#5b667c}
+.bmi-field select option{background:#151a24;color:var(--tx)}
+.bmi-go{height:50px;padding:0 24px;border:none;border-radius:11px;background:linear-gradient(135deg,var(--hot),#ff4b45);color:#fff;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;box-shadow:0 8px 24px rgba(255,90,54,.3);transition:.2s;white-space:nowrap}
+.bmi-go:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.bmi-form-tip{font-size:12px;color:var(--tx3);text-align:center;margin-top:13px;line-height:1.7}
+
+/* ==================== BMI 结果 ==================== */
+.bmi-overview{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:26px 28px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.bmi-overview::after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:var(--bc);opacity:.1;filter:blur(30px)}
+.bmi-num-box{text-align:center;min-width:150px;position:relative;z-index:1}
+.bmi-num{font-size:64px;font-weight:850;line-height:1;letter-spacing:-2px;color:var(--bc);font-variant-numeric:tabular-nums}
+.bmi-unit{font-size:12px;color:var(--tx3);letter-spacing:2px;font-weight:700;margin-top:6px}
+.bmi-level{display:inline-block;margin-top:12px;font-size:13px;font-weight:800;padding:6px 16px;border-radius:99px;color:#0a0c11;background:var(--bc)}
+.bmi-detail{position:relative;z-index:1}
+.bmi-detail h3{font-size:20px;font-weight:820;margin-bottom:5px}
+.bmi-detail p{font-size:13px;color:var(--tx2);line-height:1.75}
+.bmi-scale-wrap{margin-top:18px;position:relative;padding-top:24px}
+.bmi-scale{height:10px;border-radius:99px;background:linear-gradient(90deg,#5aa9ff 0 17.5%,#b9f24d 17.5% 45%,#ff8a4c 45% 65%,#ff5a36 65% 100%);position:relative}
+.bmi-pin{position:absolute;top:-6px;width:4px;height:22px;background:#fff;border-radius:3px;box-shadow:0 0 0 3px rgba(0,0,0,.4),0 0 14px rgba(255,255,255,.6);transform:translateX(-50%);transition:left .4s cubic-bezier(.2,.8,.2,1)}
+.bmi-scale-lb{display:flex;justify-content:space-between;font-size:10.5px;color:var(--tx3);margin-top:8px;font-weight:600}
+.bmi-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.bmi-stat{font-size:12px;color:var(--tx2);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:7px 13px}
+.bmi-stat b{color:var(--tx);font-variant-numeric:tabular-nums}
+.bmi-sec{margin-top:34px}
+
+/* 饮食计划 */
+.diet-grid{display:grid;grid-template-columns:300px 1fr;gap:18px}
+.diet-photo{border-radius:20px;overflow:hidden;border:1px solid var(--line);height:100%;min-height:300px;position:relative;background:var(--card)}
+.diet-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.diet-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 16px;background:linear-gradient(transparent,rgba(6,8,12,.92));font-size:14px;font-weight:800}
+.diet-body{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.diet-body h3{font-size:19px;font-weight:820;margin-bottom:4px}
+.diet-body .lead{font-size:13px;color:var(--tx2);margin-bottom:18px;line-height:1.7}
+.macro-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.macro{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.macro .k{font-size:10.5px;color:var(--tx3);letter-spacing:1px;font-weight:700}
+.macro .v{font-size:20px;font-weight:820;margin-top:3px;font-variant-numeric:tabular-nums}
+.macro .s{font-size:11px;color:var(--tx3);margin-top:2px}
+.meals{list-style:none;display:grid;gap:9px}
+.meals li{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--tx2);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.meals li b{color:var(--home);font-weight:800;flex-shrink:0;min-width:52px}
+.diet-note{margin-top:16px;font-size:12.5px;color:#d6f6a5;background:rgba(185,242,77,.07);border:1px solid rgba(185,242,77,.2);border-radius:12px;padding:12px 15px;line-height:1.75}
+
+/* 博主推荐 */
+.blogger-card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:230px 1fr}
+.blogger-photo{position:relative;min-height:230px;background:#10141d;overflow:hidden}
+.blogger-photo img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9}
+.blogger-photo .badge{position:absolute;left:14px;top:14px;background:rgba(255,90,54,.92);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:1px;padding:5px 11px;border-radius:8px}
+.blogger-body{padding:22px 26px}
+.blogger-body h3{font-size:23px;font-weight:850;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.blogger-body h3 .verify{font-size:11px;color:var(--home);border:1px solid rgba(185,242,77,.3);background:rgba(185,242,77,.08);padding:3px 9px;border-radius:99px;font-weight:700}
+.blogger-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.blogger-body .why{margin-top:14px;font-size:13px;color:var(--tx2);line-height:1.8}
+.blogger-body .why b{color:var(--hot2)}
+.blogger-facts{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.blogger-facts span{font-size:11.5px;color:var(--tx2);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:9px;padding:6px 11px}
+.blogger-quote{margin-top:16px;font-size:13px;color:#ffd0bd;border-left:3px solid var(--hot);padding-left:13px;line-height:1.7}
+.blogger-search{margin-top:18px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.blogger-search span{font-size:12px;color:var(--tx3)}
+
+/* 碳水知识 */
+.carb-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.carb-card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.carb-card.fast{--cc:#ff8a4c}
+.carb-card.slow{--cc:#b9f24d}
+.carb-head-img{height:170px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.carb-head-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.carb-card:hover .carb-head-img img{transform:scale(1.04)}
+.carb-head-img .lbl{position:absolute;left:16px;top:14px;font-size:12px;font-weight:850;padding:6px 13px;border-radius:9px;color:#0a0c11;background:var(--cc)}
+.carb-body{padding:20px 22px}
+.carb-body h3{font-size:18px;font-weight:820}
+.carb-body .desc{font-size:12.5px;color:var(--tx2);line-height:1.7;margin-top:7px}
+.food-list{list-style:none;margin-top:16px;display:grid;gap:8px}
+.food-list li{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13px;padding:9px 12px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:10px}
+.food-list li b{color:var(--tx);font-weight:700}
+.food-list li span{font-size:11px;color:var(--tx3);text-align:right;line-height:1.5}
+.carb-foot{margin-top:16px;font-size:12px;line-height:1.75;color:var(--tx2);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.carb-foot b{color:var(--cc)}
+
+@media(max-width:900px){
+  .bmi-form{grid-template-columns:1fr 1fr}
+  .diet-grid,.blogger-card,.carb-grid{grid-template-columns:1fr}
+  .diet-photo,.blogger-photo{min-height:220px;max-height:260px}
+}
+@media(max-width:640px){
+  .nav{flex-wrap:wrap;height:auto;min-height:68px;padding-top:10px;padding-bottom:10px}
+  .page-tabs{order:3;width:100%;margin:2px 0 0}
+  .page-tabs .ptab{flex:1;padding:8px 10px;font-size:12px}
+  .bmi-form{grid-template-columns:1fr;padding:18px}
+  .bmi-go{width:100%}
+  .bmi-overview{grid-template-columns:1fr;gap:18px;padding:20px}
+  .bmi-num-box{min-width:0}
+  .macro-row{grid-template-columns:1fr}
+  .blogger-body{padding:18px}
+}
+
+/* ==================== 通用新视图 hero ==================== */
+.vhero{padding:50px 0 8px;text-align:center;position:relative}
+.vhero .eyebrow{margin-bottom:14px}
+.vhero h1{font-size:clamp(30px,5vw,50px)}
+.vhero .sub{color:var(--tx2);font-size:15px;margin-top:13px;max-width:660px;margin-left:auto;margin-right:auto;line-height:1.8}
+.vsec{margin-top:34px}
+.vsec .sec-head{margin-bottom:18px}
+.vnote{font-size:12px;color:var(--tx3);line-height:1.8}
+
+/* ==================== 挑战页 ==================== */
+.ch-goalbar{max-width:900px;margin:26px auto 0;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:22px 26px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.ch-goalbar .gi{text-align:center;padding:6px 4px}
+.ch-goalbar .gi .v{font-size:27px;font-weight:850;font-variant-numeric:tabular-nums;color:var(--hot2)}
+.ch-goalbar .gi .k{font-size:11px;color:var(--tx3);letter-spacing:.5px;margin-top:4px;font-weight:700}
+.ch-goalbar .gi + .gi{border-left:1px solid var(--line)}
+.ch-layout{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.ch-aside{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.ch-aside .cover{height:180px;overflow:hidden;position:relative}
+.ch-aside .cover img{width:100%;height:100%;object-fit:cover;display:block}
+.ch-aside .cover .tag{position:absolute;left:14px;bottom:14px;font-size:12px;font-weight:850;padding:6px 13px;border-radius:9px;color:#0a0c11;background:var(--home)}
+.ch-aside .ab{padding:18px 20px}
+.ch-aside .ab h3{font-size:18px;font-weight:830;margin-bottom:4px}
+.ch-aside .ab p{font-size:12.5px;color:var(--tx2);line-height:1.75}
+.ch-progress{margin-top:16px}
+.ch-progress .lb{display:flex;justify-content:space-between;font-size:11px;color:var(--tx3);font-weight:700;margin-bottom:7px}
+.ch-bar{height:9px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.ch-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--hot),var(--home));transition:width .4s}
+.ch-check{margin-top:16px;width:100%;height:46px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--home),#8fd12e);color:#0a0c11;font-weight:850;font-size:14px;cursor:pointer;font-family:inherit;transition:.2s}
+.ch-check:hover{filter:brightness(1.08)}
+.ch-check.done{background:rgba(255,255,255,.08);color:var(--home);cursor:default}
+.ch-week{display:grid;gap:12px}
+.ch-card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;transition:.2s}
+.ch-card:hover{border-color:var(--line2);transform:translateY(-1px)}
+.ch-card .wk{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-weight:850;font-size:15px;color:#0a0c11;background:linear-gradient(135deg,var(--hot),var(--hot2))}
+.ch-card.cut .wk{background:linear-gradient(135deg,var(--gym),#3d7fd8);color:#fff}
+.ch-card h4{font-size:15px;font-weight:820}
+.ch-card .meta{font-size:11px;color:var(--tx3);margin-top:3px;font-weight:700;letter-spacing:.5px}
+.ch-card ul{list-style:none;margin-top:10px;display:grid;gap:6px}
+.ch-card li{font-size:12.5px;color:var(--tx2);line-height:1.6;padding-left:16px;position:relative}
+.ch-card li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--hot)}
+.ch-card.cut li::before{background:var(--gym)}
+.ch-card li b{color:var(--tx)}
+.ch-tip{margin-top:16px;font-size:12.5px;color:#ffd0bd;background:rgba(255,90,54,.08);border:1px solid rgba(255,90,54,.22);border-radius:12px;padding:13px 16px;line-height:1.8}
+
+/* ==================== 肌肉解剖 ==================== */
+.ana-layout{display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start}
+.ana-figure{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center}
+.ana-switch{display:inline-flex;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:11px;padding:4px;gap:3px;margin-bottom:12px}
+.ana-switch button{border:none;background:transparent;color:var(--tx2);font-size:12.5px;font-weight:700;padding:7px 18px;border-radius:8px;cursor:pointer;font-family:inherit;transition:.2s}
+.ana-switch button.on{background:var(--gym);color:#fff}
+.ana-stage{position:relative;width:100%;max-width:340px;margin:0 auto;border-radius:14px;overflow:hidden;line-height:0;background:#080a0f}
+.ana-stage img{width:100%;height:auto;display:block}
+/* 盖住右下角 AI 水印：与深色背景融合的遮罩 */
+.ana-stage::after{content:"";position:absolute;right:0;bottom:0;width:26%;height:6.5%;background:linear-gradient(135deg,transparent,#080a0f 46%);pointer-events:none}
+.ana-hot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(255,90,54,.85);color:#fff;font-size:12px;font-weight:850;display:grid;place-items:center;cursor:pointer;font-family:inherit;box-shadow:0 0 0 4px rgba(255,90,54,.22),0 3px 12px rgba(0,0,0,.5);transition:.18s;line-height:1;padding:0;z-index:2}
+.ana-hot::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px solid rgba(255,138,76,.55);animation:anaPulse 2.4s ease-out infinite}
+@keyframes anaPulse{0%{transform:scale(.7);opacity:.9}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
+.ana-hot:hover{background:var(--hot2);transform:translate(-50%,-50%) scale(1.15)}
+.ana-hot.sel{background:var(--home);border-color:#fff;color:#0a0c11;box-shadow:0 0 0 5px rgba(185,242,77,.3),0 0 18px rgba(185,242,77,.7)}
+.ana-hot.sel::before{border-color:rgba(185,242,77,.8)}
+.ana-hot .lbl{position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);background:rgba(10,12,17,.94);border:1px solid var(--line2);color:var(--tx);font-size:11px;font-weight:700;white-space:nowrap;padding:4px 9px;border-radius:7px;opacity:0;pointer-events:none;transition:.18s}
+.ana-hot:hover .lbl,.ana-hot.sel .lbl{opacity:1}
+.ana-hot.sel .lbl{color:var(--home);border-color:rgba(185,242,77,.4)}
+.ana-hint{font-size:11.5px;color:var(--tx3);margin-top:10px}
+.ana-info{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:24px 26px;min-height:420px}
+.ana-info .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--hot2);margin-bottom:8px}
+.ana-info h3{font-size:24px;font-weight:850}
+.ana-info .en{font-size:12px;color:var(--tx3);letter-spacing:1.5px;font-weight:600;margin-top:2px}
+.ana-info .desc{font-size:13.5px;color:var(--tx2);line-height:1.85;margin-top:16px}
+.ana-info .blk{margin-top:20px}
+.ana-info .blk .bt{font-size:11px;color:var(--home);letter-spacing:1px;font-weight:800;margin-bottom:8px}
+.ana-info .blk .bc{font-size:13px;color:var(--tx2);line-height:1.8}
+.ana-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ana-chips span{font-size:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:9px;padding:6px 12px;color:var(--tx)}
+.ana-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:11.5px;color:var(--tx3)}
+.ana-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* ==================== 伤病避雷 ==================== */
+.risk-banner{background:linear-gradient(135deg,rgba(255,90,54,.14),rgba(255,138,76,.04));border:1px solid rgba(255,90,54,.28);border-radius:16px;padding:16px 20px;font-size:13px;color:#ffd0bd;line-height:1.8;display:flex;gap:13px;align-items:flex-start;margin-bottom:8px}
+.risk-banner .ic{font-size:22px;flex-shrink:0}
+.red-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.red-card{background:linear-gradient(160deg,rgba(255,90,54,.08),var(--card));border:1px solid rgba(255,90,54,.22);border-radius:16px;padding:17px 19px;position:relative;overflow:hidden}
+.red-card::before{content:"✕";position:absolute;right:14px;top:8px;font-size:40px;font-weight:850;color:rgba(255,90,54,.13);line-height:1}
+.red-card h4{font-size:15px;font-weight:820;color:#ffb9a6;display:flex;align-items:center;gap:8px}
+.red-card .bad{font-size:12.5px;color:var(--tx2);line-height:1.75;margin-top:9px}
+.red-card .cons{font-size:11.5px;color:#ff8a4c;background:rgba(255,90,54,.09);border-radius:8px;padding:6px 11px;display:inline-block;margin-top:10px;font-weight:700}
+.red-card .good{font-size:12.5px;color:#d6f6a5;line-height:1.75;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line2)}
+.red-card .good b{color:var(--home)}
+.inj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.inj-card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:18px}
+.inj-card .ih{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:820}
+.inj-card .ih .em{font-size:22px}
+.inj-card .cause{font-size:12px;color:var(--tx2);line-height:1.7;margin-top:11px}
+.inj-card .cause b{color:#ff8a4c}
+.inj-card .prev{font-size:12px;color:#d6f6a5;background:rgba(185,242,77,.07);border:1px solid rgba(185,242,77,.18);border-radius:10px;padding:9px 11px;line-height:1.7;margin-top:10px}
+.inj-card .prev b{color:var(--home)}
+
+/* ==================== 娱乐补给 ==================== */
+.fun-hero{max-width:100%;border-radius:20px;overflow:hidden;position:relative;height:210px;border:1px solid var(--line)}
+.fun-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.fun-hero .cap{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,8,12,.85),transparent 70%);display:flex;flex-direction:column;justify-content:center;padding:0 34px}
+.fun-hero .cap h2{font-size:26px;font-weight:850}
+.fun-hero .cap p{font-size:13px;color:var(--tx2);margin-top:6px}
+.pl-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pl-card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:56px 1fr;gap:15px;align-items:start}
+.pl-card .disc{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#2b3646,#1a2230);display:grid;place-items:center;font-size:26px;box-shadow:inset 0 0 0 1px var(--line2)}
+.pl-card h4{font-size:15px;font-weight:820}
+.pl-card .sub{font-size:11.5px;color:var(--tx3);margin-top:3px}
+.pl-card .bpm{display:inline-block;font-size:10.5px;font-weight:800;color:var(--gym);background:rgba(90,169,255,.1);border-radius:7px;padding:3px 9px;margin-top:8px}
+.pl-card ul{list-style:none;margin-top:10px;display:grid;gap:5px}
+.pl-card li{font-size:12.5px;color:var(--tx2);line-height:1.55}
+.pl-card li b{color:var(--tx);font-weight:650}
+.sup-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sup-card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.sup-card .sh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sup-card h4{font-size:15px;font-weight:820;display:flex;align-items:center;gap:9px}
+.sup-card h4 .em{font-size:20px}
+.level{font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:99px;letter-spacing:.5px;white-space:nowrap}
+.level.must{color:var(--home);background:rgba(185,242,77,.12);border:1px solid rgba(185,242,77,.25)}
+.level.rec{color:var(--gym);background:rgba(90,169,255,.12);border:1px solid rgba(90,169,255,.25)}
+.level.opt{color:var(--hot2);background:rgba(255,138,76,.12);border:1px solid rgba(255,138,76,.25)}
+.sup-card .desc{font-size:12.5px;color:var(--tx2);line-height:1.75;margin-top:11px}
+.sup-card .how{font-size:12px;color:#d6f6a5;background:rgba(185,242,77,.06);border-radius:9px;padding:8px 11px;line-height:1.7;margin-top:10px}
+.sup-card .warn{font-size:11.5px;color:#ffb9a6;margin-top:9px;line-height:1.6}
+.sup-card .warn b{color:#ff8a4c}
+.sup-note{margin-top:16px;font-size:12.5px;color:var(--tx2);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:14px 17px;line-height:1.85}
+.sup-note b{color:var(--hot2)}
+
+@media(max-width:900px){
+  .ch-goalbar{grid-template-columns:1fr 1fr}
+  .ch-goalbar .gi:nth-child(3){border-left:none}
+  .ch-layout,.ana-layout{grid-template-columns:1fr}
+  .ana-figure{max-width:420px;margin:0 auto}
+  .red-grid,.pl-grid,.sup-grid{grid-template-columns:1fr}
+  .inj-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .ch-goalbar{grid-template-columns:1fr 1fr}
+  .page-tabs{overflow-x:auto}
+  .inj-grid{grid-template-columns:1fr}
+  .fun-hero .cap{padding:0 20px}
+}
+</style>
+</head>
+<body data-page-node-id="PRGwiOllS5WqqiyMhVcMz1">
+
+<header data-page-node-id="el7AhiWNwS9pXb4jX3Euyw">
+  <div data-page-node-id="AY4tCjhjoui0JLRuhnu2NB" class="wrap nav">
+    <div data-page-node-id="8KLprmxsJQ07PcEQgy8Z6h" class="logo">
+      <span data-page-node-id="29vPdVSlMZOTNwUBJK0c31" class="logo-mk"><svg data-page-node-id="DE8gHmxUDnjsbOyNRJK3oa" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.2" viewBox="0 0 24 24"><path data-page-node-id="EeGGkom3dT52d2Uhx5MaRi" d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></span>
+      <span data-page-node-id="FW8OPL1Qexwrf6UXYq32yj"><!--pnid:tAlyy57gifw8EyDHV9yi63-->肌动 <small data-page-node-id="Or8sPnTRGpWJnilOITbh9M"><!--pnid:SpHXrBKFHFNxgroPIOoxCj-->TRAIN LAB</small></span>
+    </div>
+    <div class="page-tabs" id="pageTabs">
+      <button class="ptab on" data-v="train">动作库</button>
+      <button class="ptab" data-v="bmi">BMI 与饮食</button>
+      <button class="ptab" data-v="bulk">增肌挑战</button>
+      <button class="ptab" data-v="cut">减脂挑战</button>
+      <button class="ptab" data-v="anatomy">肌肉解剖</button>
+      <button class="ptab" data-v="safety">伤病避雷</button>
+      <button class="ptab" data-v="fun">娱乐补给</button>
+    </div>
+    <div data-page-node-id="gzYDhJCWwqwZydoztMvsPE" class="nav-right">
+      <span data-page-node-id="9SKSBAFqKTbdXTG2407J8w" class="stat-pill"><b data-page-node-id="jqRfRDgBN6XRzyo8hT3yV9" id="statTotal"><!--pnid:ILcbvasfGAHbINyUD4gx4Y-->0</b><!--pnid:yPbIxYxPpHVOpps3Ah9o9e--> 个动作 · <b data-page-node-id="KrJIZ3j8Em4jhrbuex4Vxm"><!--pnid:mVNZfQLQlAvfGMmpozbM6k-->8</b><!--pnid:aRAWrm6VHhdu5DgOyOf7ET--> 大部位</span>
+      <button data-page-node-id="eDzwCXdNtk992vCXpORNOE" class="btn" id="favBtn"><!--pnid:60PhcRU7sYs1IlelJoK6l3-->♡ 我的收藏 <span data-page-node-id="ALtiAUfDhCJByAZwbiCSVq" class="cnt" id="favCnt"><!--pnid:EfWY26jlbP0G2f5x6KPL5d-->0</span></button>
+    </div>
+  </div>
+</header>
+
+<main data-page-node-id="3gYhBFjggoH6FUtHwEJeWu" class="wrap">
+
+<div class="view" id="viewTrain">
+
+  <div data-page-node-id="cC65QPoCKQB2zBXmoYqgjO" class="hero">
+    <span data-page-node-id="D4lVpy9hkVZB0XxrbBwU3e" class="eyebrow"><i data-page-node-id="7RBLO59NzfS6y30pBMyKAE"></i><!--pnid:VakZNF6MopDGZsEH6aI6Gg--> 输入部位 · 立即出方案</span>
+    <h1 data-page-node-id="AaLZxdKo938YmUfeHo76Vg"><!--pnid:OOunf5veNPp0ugDnZYRPwh-->今天，想练<span data-page-node-id="V87Nj7EeifsUO6iK6nQpVn" class="grad"><!--pnid:MEKuj7gbqivY9hGPGUVo5b-->哪里</span><!--pnid:84RfEWY8AQ6FInetHfaPn1-->？</h1>
+    <p data-page-node-id="y7KjhzprABEGsCnc5prDEO" class="sub"><!--pnid:trQ8CukoBCuDA25MCTyTVo-->告诉网站你想训练的部位，即刻获得对应的<b data-page-node-id="nj9GxZmxMkK0QCU40Mu8Qq"><!--pnid:HV83k4zEIxGJIpF5O6N9za-->器械动作</b><!--pnid:eilgbY897ifz6ubxixak9j-->与<b data-page-node-id="5m52go39D9M8BcsDTCH3MS"><!--pnid:imYuSmHZeGGeIcihd7dlbM-->徒手 / 自重做法</b><!--pnid:uTCjgYLGQB5aaGgKBREkmt-->，包含器材、动作步骤、组次数与常见错误。</p>
+    <p data-page-node-id="UfVRvN4NOF7Ht3He4ZQsLS" class="motivation" id="motivation"></p>
+    <div data-page-node-id="UC63NV4OivHrAgZpi9aHtu" class="searchbox">
+      <svg data-page-node-id="8E7JQFLJqDpnu4HWWIDRRj" class="sicon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><circle data-page-node-id="gsgvIgKJIXbvtvvsIHtD1G" cx="11" cy="11" r="7"/><path data-page-node-id="BzFPoewGIaW9uANcqX6tCq" d="M20 20l-3.5-3.5"/></svg>
+      <input data-page-node-id="zSHFYG6p3Czm1i647njufi" autocomplete="off" id="search" placeholder="输入部位，如：胸 / 背阔肌 / 腹肌 / 臀腿 / 手臂…" type="text">
+      <button data-page-node-id="mvJG8pfMVACuiU16yO0Rov" class="sbtn" id="searchBtn"><!--pnid:ShhLimBf5lpZGV4jfXQQlG-->找动作</button>
+    </div>
+    <div data-page-node-id="3MIKxHagsyjuUuHx2kdwJK" class="tags" id="hotTags"></div>
+  </div>
+
+  <section data-page-node-id="jm8jt1Q2BvS7CDTApk1XtK" id="partsSec">
+    <div data-page-node-id="6s8jOJUeIh1PXyV2gAT6UQ" class="sec-head">
+      <div data-page-node-id="7x7PIjFvJzvbMonYJmZ6Sx"><div data-page-node-id="qsEWMy0c1GnozEwomgmy3T" class="kicker"><!--pnid:2wesGZG512YU3gvkhNzt4N-->STEP 01 / 选择部位</div><h2 data-page-node-id="CAox9N3lhAl2h3oA9iUuVQ"><!--pnid:Aysx3WRiWh5oGUuszTR7jX-->按部位浏览（可多选）</h2></div>
+      <div data-page-node-id="d9jWuKadlRkCGbXY1mx1Ii" class="hint"><!--pnid:WhCKvIwpEfhfuH43m2qlwE-->点选卡片切换 · 多选可组合训练</div>
+    </div>
+    <div data-page-node-id="q6CgYmAxfMsRrNXOmIoO7o" class="parts" id="parts"></div>
+  </section>
+
+  <section data-page-node-id="47jf6Pkrtocu856nx9u5ea" id="resultSec">
+    <div data-page-node-id="kLndzJGvrmcgK6l2vc6td6" class="sec-head">
+      <div data-page-node-id="tuXlZQzZpe0GLGlyFoKHtM"><div data-page-node-id="t1YJsR9mjttSBzzjvJccb8" class="kicker"><!--pnid:p946k5BdvHCPf8n1KAOOEP-->STEP 02 / 训练动作</div><h2 data-page-node-id="P5qe3jOddg15mz08GCC9F5"><!--pnid:ynp8L3mYoOQFHTuOsigpKS-->动作库</h2></div>
+      <div data-page-node-id="bKafV8fSENdysB09D93leQ" class="hint"><!--pnid:a7SpC2g9gf7OMCNkhtFHFy-->点击卡片查看完整做法</div>
+    </div>
+    <div data-page-node-id="g8iyGuAGmqkzANVMOedG5U" class="result-bar">
+      <div data-page-node-id="bPNaucHMffumC63JZDWxAl" class="result-title" id="resultTitle"></div>
+      <div data-page-node-id="3bre01A4IlAQ8YFrtpqFaB" class="filters">
+        <div data-page-node-id="HLetfAQNtbXxAIQikpueOU" class="tabs" id="typeTabs">
+          <button data-page-node-id="FkMjb4oqZczJkYfkRI8qK7" class="tab on" data-t="all"><!--pnid:bizCFrJwITeea1s6cQOjJG-->全部</button>
+          <button data-page-node-id="4rmj8IY702G98InuBAMhB2" class="tab" data-t="gym"><i data-page-node-id="SQMCQTVOo6ytzcTwvy75KS" class="tdot"></i><!--pnid:NB1EvCywz7o4kGlnNr9IJd--> 器械训练</button>
+          <button data-page-node-id="VCGeLMS7oi6bv1qnK3Iug7" class="tab" data-t="home"><i data-page-node-id="Qq0zknE7LZZXB9KAGrshMq" class="tdot"></i><!--pnid:YdD9mQNL80iywTE8OYPu7h--> 徒手 / 自重</button>
+        </div>
+        <select data-page-node-id="aehWrqIG5C7DrKIWxN543m" class="lvsel" id="lvSel">
+          <option data-page-node-id="IpyDPwytDNsNH36KHApOh9" value="all"><!--pnid:kvr8LYzchcX5bGd2XROx4Z-->全部难度</option>
+          <option data-page-node-id="l716KrKCQOOWLycuwZucKm" value="1"><!--pnid:djif32l6NqpvW339gshT3Q-->初级</option>
+          <option data-page-node-id="ijAcZHImpBgjN6i3KMFfAn" value="2"><!--pnid:AjvNtFP3l7PYAfoJfBzZYi-->中级</option>
+          <option data-page-node-id="grasrqWxOOg1HVPDKab11h" value="3"><!--pnid:jB1UuFVf5bWjMiHOWnJcgJ-->高级</option>
+        </select>
+        <button data-page-node-id="SbuLAkqmIbcO7WIsMpWBLK" class="btn btn-primary" id="planBtn"><!--pnid:bFXrELuqtsQvGiZzhjo9Wd-->生成训练计划</button>
+      </div>
+    </div>
+    <div data-page-node-id="HW8D0KPAFzwzpYxPr7nJDw" class="grid" id="grid"></div>
+  </section>
+
+</div><!-- /viewTrain -->
+
+<!-- ==================== BMI 与饮食 视图 ==================== -->
+<div class="view" id="viewBmi" hidden>
+
+  <div class="bmi-hero">
+    <span class="eyebrow"><i></i> 输入身体数据 · 定制你的方案</span>
+    <h1>你的 <span class="grad">BMI</span>，决定怎么吃</h1>
+    <p class="sub">填好身高体重，一键算出 BMI。随后按结果获得匹配的<b>饮食计划</b>、<b>碳水食物清单</b>，以及适合你的<b>健身博主</b>。</p>
+    <div class="bmi-form">
+      <div class="bmi-field"><label>身高（cm）</label><input id="bmiH" type="number" inputmode="decimal" placeholder="例如 175" min="80" max="250"></div>
+      <div class="bmi-field"><label>体重（kg）</label><input id="bmiW" type="number" inputmode="decimal" placeholder="例如 70" min="20" max="300" step="0.1"></div>
+      <div class="bmi-field"><label>性别</label><select id="bmiSex"><option value="m">男</option><option value="f">女</option></select></div>
+      <div class="bmi-field"><label>年龄</label><input id="bmiAge" type="number" inputmode="numeric" placeholder="例如 25" min="15" max="90"></div>
+      <button class="bmi-go" id="bmiGo">计算 BMI</button>
+    </div>
+    <div class="bmi-form-tip">依据《成人体重判定》WS/T 428—2013 中国标准：偏瘦 &lt;18.5 · 正常 18.5–23.9 · 超重 24–27.9 · 肥胖 ≥28</div>
+  </div>
+
+  <div id="bmiResult" hidden>
+    <section class="bmi-sec" style="margin-top:10px">
+      <div class="sec-head">
+        <div><div class="kicker">STEP 01 / 身体评估</div><h2>你的 BMI 结果</h2></div>
+        <div class="hint">中国成人标准 · 数值仅供参考</div>
+      </div>
+      <div class="bmi-overview" id="bmiOverview"></div>
+    </section>
+
+    <section class="bmi-sec">
+      <div class="sec-head">
+        <div><div class="kicker">STEP 02 / 饮食计划</div><h2>照着吃，更快接近目标</h2></div>
+        <div class="hint">按 BMI 分类智能匹配</div>
+      </div>
+      <div class="diet-grid" id="dietGrid"></div>
+    </section>
+
+    <section class="bmi-sec">
+      <div class="sec-head">
+        <div><div class="kicker">STEP 03 / 博主推荐</div><h2>跟着谁练，少走弯路</h2></div>
+        <div class="hint">按你的目标匹配训练风格</div>
+      </div>
+      <div id="bloggerBox"></div>
+    </section>
+  </div>
+
+  <section class="bmi-sec">
+    <div class="sec-head">
+      <div><div class="kicker">STEP 04 / 碳水百科</div><h2>快碳 vs 慢碳，吃对比吃少更重要</h2></div>
+      <div class="hint">升糖速度与食物作用对照</div>
+    </div>
+    <div class="carb-grid" id="carbGrid"></div>
+  </section>
+
+</div><!-- /viewBmi -->
+
+<!-- ==================== 增肌挑战 视图 ==================== -->
+<div class="view" id="viewBulk" hidden>
+  <div class="vhero">
+    <span class="eyebrow"><i></i> 12 周科学增肌 · 练吃睡三位一体</span>
+    <h1>11 月 <span class="grad">增肌挑战</span></h1>
+    <p class="sub">想长肌肉，光练不够，还得吃够、睡够。这份 12 周计划把训练、饮食、打卡都给你排好了，跟着做就行。</p>
+    <div class="ch-goalbar" id="bulkGoal"></div>
+  </div>
+  <section class="vsec">
+    <div class="ch-layout">
+      <aside class="ch-aside" id="bulkAside"></aside>
+      <div>
+        <div class="ch-week" id="bulkWeeks"></div>
+        <div class="ch-tip" id="bulkTip"></div>
+      </div>
+    </div>
+  </section>
+</div><!-- /viewBulk -->
+
+<!-- ==================== 减脂挑战 视图 ==================== -->
+<div class="view" id="viewCut" hidden>
+  <div class="vhero">
+    <span class="eyebrow" style="color:var(--gym);border-color:rgba(90,169,255,.3);background:rgba(90,169,255,.06)"><i style="background:var(--gym);box-shadow:0 0 10px var(--gym)"></i> 12 周健康减脂 · 不极端节食</span>
+    <h1>11 月 <span class="grad" style="background:linear-gradient(100deg,#5aa9ff,#3d7fd8);-webkit-background-clip:text;background-clip:text;color:transparent">减脂挑战</span></h1>
+    <p class="sub">减脂不是饿肚子，是制造合理热量缺口 + 保住肌肉。每周稳步掉 0.5–1% 体重，瘦得下去还不反弹。</p>
+    <div class="ch-goalbar" id="cutGoal"></div>
+  </div>
+  <section class="vsec">
+    <div class="ch-layout">
+      <aside class="ch-aside" id="cutAside"></aside>
+      <div>
+        <div class="ch-week" id="cutWeeks"></div>
+        <div class="ch-tip" id="cutTip"></div>
+      </div>
+    </div>
+  </section>
+</div><!-- /viewCut -->
+
+<!-- ==================== 肌肉解剖 视图 ==================== -->
+<div class="view" id="viewAnatomy" hidden>
+  <div class="vhero">
+    <span class="eyebrow"><i></i> 练之前，先认识你的肌肉</span>
+    <h1>肌肉 <span class="grad">解剖图</span></h1>
+    <p class="sub">点一下左边的人体图，就能看到每块肌肉的作用、对应动作和训练要点。知道自己练的是哪儿，进步才快。</p>
+  </div>
+  <section class="vsec">
+    <div class="ana-layout">
+      <div class="ana-figure">
+        <div class="ana-switch" id="anaSwitch">
+          <button class="on" data-side="front">正面</button>
+          <button data-side="back">背面</button>
+        </div>
+        <div id="anaSvg"></div>
+        <div class="ana-hint">↑ 点击图中发光标记点，查看肌肉详情</div>
+      </div>
+      <div class="ana-info" id="anaInfo"></div>
+    </div>
+  </section>
+</div><!-- /viewAnatomy -->
+
+<!-- ==================== 伤病避雷 视图 ==================== -->
+<div class="view" id="viewSafety" hidden>
+  <div class="vhero">
+    <span class="eyebrow" style="color:#ff8a4c;border-color:rgba(255,138,76,.3);background:rgba(255,138,76,.06)"><i style="background:#ff8a4c;box-shadow:0 0 10px #ff8a4c"></i> 安全第一 · 别让训练把你练伤</span>
+    <h1>伤病 <span class="grad">避雷指南</span></h1>
+    <p class="sub">动作做错，练得越狠伤得越深。这里列出健身最常见的危险红线和易伤部位，练前花两分钟看一眼，比什么都值。</p>
+  </div>
+  <section class="vsec">
+    <div class="risk-banner"><span class="ic">⚠️</span><span><b>记住一句话：</b>疼痛不是"练到位"的标志，而是身体在报警。训练中出现关节刺痛、麻木或异常响声，立刻停下。有伤病史请先咨询医生或专业教练。</span></div>
+    <div class="sec-head" style="margin-top:26px">
+      <div><div class="kicker">PART 01 / 动作红线</div><h2>这 8 条红线，一条都别踩</h2></div>
+      <div class="hint">错误做法 · 后果 · 正确做法</div>
+    </div>
+    <div class="red-grid" id="redGrid"></div>
+  </section>
+  <section class="vsec">
+    <div class="sec-head">
+      <div><div class="kicker">PART 02 / 易伤部位</div><h2>四个高危关节，重点保护</h2></div>
+      <div class="hint">腰 · 肩 · 膝 · 腕</div>
+    </div>
+    <div class="inj-grid" id="injGrid"></div>
+  </section>
+</div><!-- /viewSafety -->
+
+<!-- ==================== 娱乐补给 视图 ==================== -->
+<div class="view" id="viewFun" hidden>
+  <div class="vhero">
+    <span class="eyebrow"><i></i> 练得认真，也要练得开心</span>
+    <h1>健身 <span class="grad">娱乐补给站</span></h1>
+    <p class="sub">一副好歌单能让训练更有劲，补品选对了能帮你补足缺口。这两块都给你整理好了——但记住，补品永远是配角。</p>
+  </div>
+  <section class="vsec">
+    <div class="sec-head">
+      <div><div class="kicker">PART 01 / 健身歌单</div><h2>不同训练，配不同节奏</h2></div>
+      <div class="hint">BPM = 每分钟节拍数</div>
+    </div>
+    <div class="fun-hero">
+      <img src="images/music.png" alt="健身音乐">
+      <div class="cap"><h2>🎧 戴上耳机，进入状态</h2><p>节奏对了，训练就顺了</p></div>
+    </div>
+    <div class="pl-grid" id="plGrid" style="margin-top:16px"></div>
+  </section>
+  <section class="vsec">
+    <div class="sec-head">
+      <div><div class="kicker">PART 02 / 补品推荐</div><h2>哪些值得买，哪些是智商税</h2></div>
+      <div class="hint">按推荐等级标注</div>
+    </div>
+    <div class="fun-hero" style="height:180px">
+      <img src="images/supplements.png" alt="健身补品">
+      <div class="cap"><h2>💊 补品是补充，不是捷径</h2><p>先把饭吃好、觉睡够，再谈补剂</p></div>
+    </div>
+    <div class="sup-grid" id="supGrid" style="margin-top:16px"></div>
+    <div class="sup-note" id="supNote"></div>
+  </section>
+</div><!-- /viewFun -->
+
+  <footer data-page-node-id="DC96o621Drcs2nGZAjTYT2">
+    <span data-page-node-id="npCQ0WipIaWA5EGJjGXPDN"><b data-page-node-id="qxrvuStTovKQBLLhEKpR7S"><!--pnid:FU4FkmafTuH58Ed8q7Iyck-->肌动 TRAIN LAB</b><!--pnid:v4qdGBJLjoqI62ZMP8KpLm--> · 按部位查询器械与徒手训练动作</span>
+    <span data-page-node-id="UWmw2mho78Cw6OPk8Mi0Dm"><!--pnid:rD2BB0bl0u7hDBxdwhFCjo-->内容仅供健身参考 · 训练前请充分热身，循序渐进，如有伤病史请咨询专业教练或医师</span>
+  </footer>
+</main>
+
+<div data-page-node-id="CNv7xqCMvCrXa6t5yK5jt6" class="overlay" id="overlay"><div data-page-node-id="SwPAwMJl0hSDcnX3j75uxm" class="modal" id="modal"></div></div>
+<div data-page-node-id="llF6ZN9BUGKfq6M7nUpkwY" class="drawer" id="drawer">
+  <div data-page-node-id="aiM9M0ixSZZW3ze8qCfwKG" class="drawer-hd"><h3 data-page-node-id="AZTOgJqrraW7ajKef8Fbfu"><!--pnid:wVJgAr5zwH0xNTs887TvJw-->♥ 我的收藏</h3><button data-page-node-id="Vt7d2alKhrJ6edgUEz92dU" class="m-close" id="drawerClose"><!--pnid:TpjP9WWMvYSYYzevk5kOlN-->✕</button></div>
+  <div data-page-node-id="8YneQGBHQACYhg2NLmf1tY" class="drawer-bd" id="drawerBody"></div>
+</div>
+<div data-page-node-id="sLUoYm29hUaKS1flWuVQwO" id="toast"></div>
+
+<script data-page-node-id="dHUNIZhEUXNtHRoLIrwIHF" data-pnid-children="hJXd6Ld25tCkC6XAVLSOM2">
+/* ============ 部位定义 ============ */
+const PARTS = [
+  {id:'chest', name:'胸部', en:'CHEST', ms:'胸大肌 · 上胸 · 下胸', c:'#ff6b4a', pose:'bench',
+   alias:['胸','胸肌','胸大肌','胸脯','上胸','下胸','中胸','胸板','pec','chest']},
+  {id:'back', name:'背部', en:'BACK', ms:'背阔肌 · 中背 · 下背', c:'#5aa9ff', pose:'pullup',
+   alias:['背','背部','背肌','背阔肌','背阔','中背','下背','菱形肌','斜方肌','lat','back']},
+  {id:'shoulders', name:'肩部', en:'SHOULDERS', ms:'三角肌前 / 中 / 后束', c:'#ffc94d', pose:'lateral',
+   alias:['肩','肩膀','肩部','三角肌','前束','中束','后束','肩宽','溜肩','delts','shoulder']},
+  {id:'arms', name:'手臂', en:'ARMS', ms:'肱二头 · 肱三头 · 前臂', c:'#b47cff', pose:'curl',
+   alias:['手臂','胳膊','二头','三头','肱二头','肱二头肌','肱三头','肱三头肌','拜拜肉','前臂','小臂','粗臂','arm','biceps','triceps']},
+  {id:'legs', name:'腿部', en:'LEGS', ms:'股四头 · 腘绳肌', c:'#4be0a5', pose:'squat',
+   alias:['腿','腿部','大腿','腿肌','股四头','股四头肌','腘绳','腘绳肌','腿后侧','小腿','quad','leg']},
+  {id:'glutes', name:'臀部', en:'GLUTES', ms:'臀大肌 · 臀中肌', c:'#ff7ab8', pose:'bridge',
+   alias:['臀','屁股','臀部','臀肌','臀大肌','臀中肌','蜜桃臀','翘臀','glute','booty']},
+  {id:'core', name:'核心 / 腹', en:'CORE', ms:'腹直肌 · 腹斜肌 · 腹横肌', c:'#ff9f43', pose:'plank',
+   alias:['腹','腹部','腹肌','核心','肚子','马甲线','六块腹肌','人鱼线','下腹','上腹','腹斜肌','腹横肌','core','abs']},
+  {id:'fullbody', name:'全身 / 有氧', en:'FULL BODY', ms:'心肺 · 燃脂 · 全身协调', c:'#b9f24d', pose:'jump',
+   alias:['全身','有氧','减脂','燃脂','心肺','hiit','减肥','cardio','fullbody']}
+];
+const PMAP = Object.fromEntries(PARTS.map(p=>[p.id,p]));
+
+/* ============ 动作库（8 部位 × 8 动作） ============
+   p 部位 / n 名称 / t 类型(gym 器械, home 徒手) / eq 器材 / lv 难度1-3
+   main 主练 / sec 协同 / pose 示意图 / sets 组数次数 / steps 步骤 / tip 要点 / err 常见错误 */
+const EX = [
+/* ---------- 胸部 ---------- */
+{p:'chest',n:'杠铃平板卧推',t:'gym',eq:'杠铃 · 卧推凳 · 保护架',lv:2,main:'胸大肌（中部）',sec:'三角肌前束 · 肱三头肌',pose:'bench',sets:'4 组 × 6–10 次',
+ steps:['仰卧凳上，双眼位于杠铃正下方，双脚踩实地面，肩胛骨后收下沉并全程保持','双手略宽于肩全握杠铃，吸气缓慢下放至乳头连线附近，肘部与躯干约 45–75°','呼气沿略呈弧线的轨迹向上推起，顶端手臂微屈、不锁死肘关节'],
+ tip:'手腕保持中立不后折，腰部自然生理弯曲即可，不要刻意起桥借力。',err:'肘部完全外展成 90°、杠铃砸胸借弹，容易伤肩。'},
+{p:'chest',n:'上斜哑铃卧推',t:'gym',eq:'可调训练凳（30–45°）· 哑铃',lv:2,main:'胸大肌上部（上胸）',sec:'三角肌前束 · 肱三头肌',pose:'dbbench',sets:'3 组 × 8–12 次',
+ steps:['把凳背调到 30–45°，坐稳后肩胛后收贴紧靠背','哑铃起始位于胸上缘两侧，掌心朝前、手腕中立','呼气向上并微微向内推起，顶端两铃靠近但不互相碰撞，顶端收缩 1 秒'],
+ tip:'凳角不要超过 45°，角度越高越会变成肩推，胸部发力感明显下降。',err:'下放过深、肘部后掠过多，导致肩前侧顶撞疼痛。'},
+{p:'chest',n:'坐姿推胸机',t:'gym',eq:'坐姿推胸机',lv:1,main:'胸大肌',sec:'肱三头肌 · 三角肌前束',pose:'seatedpress',sets:'3 组 × 10–12 次',
+ steps:['调整座椅高度，使把手与胸中部齐平，背部贴紧靠垫','握住把手，肩胛下沉，呼气向前推出至手臂接近伸直但保留微屈','吸气用 2–3 秒缓慢还原，感受胸部被拉长'],
+ tip:'固定轨迹很适合新手找胸部发力感，全程别耸肩。',err:'推到顶端完全锁肘，张力从胸肌转移到关节上。'},
+{p:'chest',n:'绳索夹胸（龙门架飞鸟）',t:'gym',eq:'龙门架 · D 型把手（高位滑轮）',lv:1,main:'胸大肌内侧 / 中缝',sec:'三角肌前束',pose:'lateral',sets:'3 组 × 12–15 次',
+ steps:['站在龙门架中间，滑轮调至略高于肩，双手各握一侧 D 环','手肘保持约 15–30° 固定微屈，身体略前倾、核心收紧','呼气像抱树一样把双手向前向内合拢，顶峰夹胸 1–2 秒后缓慢打开'],
+ tip:'想象「抱住一棵大树」，用的是胸而不是手去夹。',err:'肘角不断变化做成推的动作，或靠身体前后晃动借力。'},
+{p:'chest',n:'标准俯卧撑',t:'home',eq:'无需器械（瑜伽垫可选）',lv:1,main:'胸大肌 · 肱三头肌',sec:'核心 · 三角肌前束',pose:'pushup',sets:'4 组 × 力竭前留 2 次',
+ steps:['双手略宽于肩撑地，指尖朝前，双脚并拢，头—肩—髋—踝成一条直线','吸气屈肘下放，肘部与身体约 45°，胸部降至离地一拳','呼气撑起，顶端不锁肘；全程收紧腹部与臀部，不塌腰不撅臀'],
+ tip:'做不动可改跪姿；想加难度可放慢下放节奏到 3 秒。',err:'腰部下塌、头往前探、肘部完全横向打开。'},
+{p:'chest',n:'下斜俯卧撑（脚垫高）',t:'home',eq:'椅子 / 台阶 / 稳固箱子',lv:2,main:'上胸 · 三角肌前束',sec:'肱三头肌 · 核心',pose:'pushup',sets:'3 组 × 8–15 次',
+ steps:['双脚放在 30–60 cm 高的稳固平面上，双手撑地略宽于肩','保持身体一条直线，下放至额头接近地面','呼气推起，注意力放在锁骨下方的上胸区域'],
+ tip:'脚越高，上胸和肩前束参与越多，也更难，循序渐进加高。',err:'臀部高高拱起变成「折刀」，训练强度大幅下降。'},
+{p:'chest',n:'宽距俯卧撑',t:'home',eq:'无需器械',lv:1,main:'胸大肌外侧',sec:'肱三头肌',pose:'pushup',sets:'3 组 × 10–20 次',
+ steps:['双手间距约为肩宽的 1.5 倍，指尖略向外','下放时感受胸外侧被拉开，肘部随之向外但不过度','推起时想象把地面向中间「挤」'],
+ tip:'肩部有不适就立刻收窄手距，宽距对肩前侧压力更大。',err:'手距过宽还追求贴地，容易拉伤肩袖。'},
+{p:'chest',n:'双杠臂屈伸（胸版）',t:'home',eq:'双杠 / 稳固平行椅背',lv:2,main:'下胸 · 肱三头肌',sec:'三角肌前束',pose:'dip',sets:'3 组 × 8–12 次',
+ steps:['双手撑杠跳起至手臂伸直锁定，肩胛下沉','身体略向前倾约 15–30°，肘部自然向外打开，缓慢下放至上臂接近平行地面','呼气撑起，全程避免耸肩与身体晃动'],
+ tip:'身体越前倾越练胸，越直立越练三头；下放别过深。',err:'沉肩过低、耸肩借力，肩关节前侧容易受刺激。'},
+
+/* ---------- 背部 ---------- */
+{p:'back',n:'高位下拉（宽握）',t:'gym',eq:'高位下拉机 · 宽握横杆',lv:1,main:'背阔肌 · 大圆肌',sec:'肱二头肌 · 斜方肌下部',pose:'pullup',sets:'4 组 × 10–12 次',
+ steps:['大腿卡紧挡垫，双手宽握横杆，掌心朝前，躯干微微后倾约 10°','先下沉肩胛，再呼气把横杆拉向锁骨上沿，想象用肘部往身体两侧夹','吸气用 2–3 秒缓慢还原到手臂完全伸展，让背阔肌充分拉长'],
+ tip:'想练背就别用拇指锁握、别用手臂硬拉，注意力放在肘尖。',err:'身体大幅后仰甩动、横杆拉到颈后（颈后下拉对肩不友好）。'},
+{p:'back',n:'坐姿绳索划船',t:'gym',eq:'坐姿划船机 / 龙门架低位滑轮 · V 把',lv:1,main:'中背（菱形肌 · 斜方肌中束）',sec:'背阔肌 · 肱二头肌',pose:'row',sets:'4 组 × 10–12 次',
+ steps:['坐稳，脚踩踏板，膝盖微屈，起始时双臂前伸、肩胛前伸让背部拉开','呼气先收肩胛再屈肘，把把手拉向下胸 / 上腹，肘部贴近身体','顶峰夹紧肩胛 1 秒，吸气缓慢送回，感受背部被拉长'],
+ tip:'躯干保持稳定，不要每一下都用腰前后摆动借力。',err:'含胸驼背拉、只用手臂拽，背部几乎没有参与。'},
+{p:'back',n:'杠铃俯身划船',t:'gym',eq:'杠铃（可配腰带）',lv:2,main:'背阔肌 · 中背厚度',sec:'竖脊肌 · 肱二头肌 · 后束',pose:'row',sets:'4 组 × 6–10 次',
+ steps:['双脚与髋同宽，屈髋俯身至躯干接近与地面成 45°，背部挺直、膝微屈','双手略宽于肩正握杠铃，手臂自然垂挂','呼气把杠铃沿大腿方向拉向下腹，肩胛后收夹紧，缓慢下放'],
+ tip:'核心收紧、背部始终中立；重量大了可改用反握或哑铃。',err:'弓背弯腰、用腰猛地甩起杠铃，下背风险很高。'},
+{p:'back',n:'单臂哑铃划船',t:'gym',eq:'哑铃 · 训练凳',lv:1,main:'背阔肌（单侧）',sec:'中背 · 核心抗旋',pose:'row',sets:'3 组 × 10–12 次 / 侧',
+ steps:['左手与左膝撑凳，右脚踩地，背部保持平直并与地面大致平行','右手垂握哑铃，先让肩胛前伸充分拉伸背阔','呼气沿身体侧面把哑铃拉向髋部，肘尖朝后上方，顶峰停 1 秒'],
+ tip:'拉到髋部比拉到胸口更能打到背阔下沿；躯干别跟着转。',err:'靠转体甩起哑铃，练成了「扭腰」而不是划船。'},
+{p:'back',n:'引体向上（宽握）',t:'home',eq:'单杠（门框单杠亦可）',lv:2,main:'背阔肌',sec:'肱二头肌 · 核心',pose:'pullup',sets:'4 组 × 接近力竭',
+ steps:['双手宽握单杠正握悬垂，肩胛主动下沉，核心与臀收紧避免晃荡','呼气先压肩胛、再屈肘把身体拉起，尽量让上胸靠近单杠','吸气有控制地下放至手臂完全伸直，全程不借蹬腿摆动'],
+ tip:'做不了可用弹力带辅助，或先练澳式引体与离心慢放（跳上去、5 秒下放）。',err:'耸肩缩脖、靠腰腹甩动「kipping」借力。'},
+{p:'back',n:'澳式引体（反向划船）',t:'home',eq:'低单杠 / 稳固桌沿 / 两根椅子加拖把杆',lv:1,main:'背阔肌 · 中背',sec:'肱二头肌 · 核心',pose:'row',sets:'3 组 × 8–15 次',
+ steps:['把杠设在约腰高，身体仰卧于杠下，双手握杠，脚跟撑地，身体绷成一条直线','呼气把胸口拉向横杠，肩胛夹紧，顶峰停 1 秒','缓慢下放至手臂伸直；身体越接近水平难度越高'],
+ tip:'引体向上做不了时的最佳过渡动作，可屈膝降低难度。',err:'塌腰撅臀、只用胳膊把自己「拽」起来。'},
+{p:'back',n:'毛巾门框划船',t:'home',eq:'两条结实毛巾 · 门框 / 稳固立柱',lv:1,main:'中背 · 背阔肌',sec:'肱二头肌 · 核心',pose:'row',sets:'3 组 × 12–15 次',
+ steps:['将毛巾绕过稳固门框或立柱并打结，双手各抓一端，身体后倾、脚踩稳','保持头—肩—髋—踝一条直线，呼气把胸口拉向双手，肩胛后收','缓慢伸直手臂还原，全程靠背部发力而非手部拽'],
+ tip:'居家 / 出差无器械时的好用替代，注意确认锚点绝对牢固。',err:'身体后倾角度忽大忽小、用腿蹬地借力。'},
+{p:'back',n:'超人式背伸展',t:'home',eq:'瑜伽垫',lv:1,main:'竖脊肌 · 下背',sec:'臀部 · 三角肌后束 · 核心',pose:'superman',sets:'3 组 × 15–20 次',
+ steps:['俯卧于垫上，双臂前伸、双腿伸直，额头轻贴地面','呼气同时抬起双臂与双腿，感受下背与臀部收紧，顶峰停 2 秒','吸气缓慢放回，动作全程不靠猛地弹起'],
+ tip:'重点在「控制」而不是抬多高；颈椎不适可保持视线看向地面。',err:'猛地抬头后仰、用爆发力甩起，容易挤压腰椎。'},
+
+/* ---------- 肩部 ---------- */
+{p:'shoulders',n:'坐姿哑铃推举',t:'gym',eq:'哑铃 · 带靠背训练凳',lv:2,main:'三角肌前束 · 中束',sec:'肱三头肌 · 上胸',pose:'press',sets:'4 组 × 8–12 次',
+ steps:['坐稳、背部贴靠垫，哑铃举至耳侧、掌心朝前，手腕位于肘正上方','呼气向上推起，顶端两铃靠近但不碰撞，手臂保持微屈','吸气缓慢下放至耳垂高度，全程核心收紧不塌腰'],
+ tip:'别把哑铃在顶端互相撞击；腰不要过度反弓。',err:'下放过深低于耳部、肘部过度前移变成「卧推姿势」。'},
+{p:'shoulders',n:'哑铃侧平举',t:'gym',eq:'哑铃（轻重量）',lv:1,main:'三角肌中束',sec:'斜方肌上部（尽量少借力）',pose:'lateral',sets:'4 组 × 12–15 次',
+ steps:['自然站立，双手垂握哑铃于身体两侧，肘部保持微屈固定','呼气向两侧抬起，想象「用肘尖带着手」抬高，至手臂与地面平行即可','顶峰停 1 秒，吸气用 2–3 秒缓慢下放，不靠惯性甩'],
+ tip:'小指略高于拇指（像倒水），能更好刺激中束；重量宁轻勿重。',err:'耸肩、斜方肌代偿，或用腰一晃把哑铃甩起来。'},
+{p:'shoulders',n:'绳索面拉 Face Pull',t:'gym',eq:'龙门架（高位滑轮）· 绳索 / 长绳',lv:1,main:'三角肌后束',sec:'斜方肌中下部 · 肩袖肌群',pose:'row',sets:'3 组 × 15–20 次',
+ steps:['滑轮调至略高于眼高，双手握住绳索两端，掌心相对','呼气把绳索拉向眉心 / 鼻梁，同时肘部向外打开并高于手腕','顶峰外旋夹紧肩胛 1 秒，缓慢还原；动作像「双手拉开一副弓」'],
+ tip:'肩健康必备动作，建议放在推举日作为平衡训练。',err:'拉得太低变成划船、肘不外展，后束几乎没感觉。'},
+{p:'shoulders',n:'反向蝴蝶机飞鸟',t:'gym',eq:'蝴蝶机（反坐）',lv:1,main:'三角肌后束',sec:'菱形肌 · 斜方肌中束',pose:'lateral',sets:'3 组 × 12–15 次',
+ steps:['反坐于蝴蝶机，胸口贴垫，调整座椅使手臂与肩同高','双臂微屈，呼气向后水平展开，想象把两片肩胛骨向中间夹','缓慢还原，顶峰保持 1 秒静态收缩'],
+ tip:'用轻重量找后束灼烧感，比大重量代偿有效得多。',err:'靠躯干后仰甩动、耸肩把发力交给斜方肌上束。'},
+{p:'shoulders',n:'派克俯卧撑（Pike Push-up）',t:'home',eq:'无需器械',lv:2,main:'三角肌前束 · 肱三头肌',sec:'核心 · 上胸',pose:'pushup',sets:'3 组 × 8–12 次',
+ steps:['从俯撑开始，把臀部向上顶高，身体呈倒 V 字，腿尽量伸直','双手与肩同宽，屈肘让头顶朝地面方向下降（位于双手连线稍前方）','呼气推起至手臂伸直，全程保持臀部高位'],
+ tip:'是倒立撑的最佳徒手前置动作；越把头往手前移，肩部负荷越大。',err:'臀部回落变成普通俯卧撑，训练刺激全跑到胸部。'},
+{p:'shoulders',n:'靠墙倒立撑',t:'home',eq:'墙面 · 瑜伽垫',lv:3,main:'三角肌全部三束',sec:'肱三头肌 · 核心稳定',pose:'press',sets:'3 组 × 5–8 次',
+ steps:['面对墙做蹬腿倒立，双手距墙约 20–30 cm、与肩同宽，身体绷直贴墙方向','屈肘缓慢下放，让头顶轻触垫子，肘部保持约 45° 不外翻','呼气用力推起至手臂伸直，全程收紧核心不塌腰'],
+ tip:'务必先掌握派克俯卧撑与靠墙倒立静态保持，建议有人保护。',err:'腰腹松掉塌成香蕉形、肘部完全横向张开。'},
+{p:'shoulders',n:'俯身 Y-T-W 举手',t:'home',eq:'无需器械（可持 0.5–1 kg 小哑铃 / 水瓶）',lv:1,main:'三角肌后束 · 中背',sec:'肩袖 · 斜方肌下部',pose:'superman',sets:'3 组 × 每个字母 10 次',
+ steps:['屈髋俯身约 45–60°，背部挺直，双臂自然下垂，拇指朝前','依次做 Y（双臂斜上举成 Y）、T（侧平举成 T）、W（屈肘外展成 W）三种姿势','每个姿势顶端停 1–2 秒，肩胛主动后收下沉，缓慢还原'],
+ tip:'极好的肩部康复 / 久坐族动作，轻重量甚至徒手就够。',err:'耸肩、用斜方肌上束硬抬，脖子越练越紧。'},
+{p:'shoulders',n:'徒手侧平举等长（毛巾外展）',t:'home',eq:'毛巾 / 徒手（可抵门框或墙面）',lv:1,main:'三角肌中束（耐力）',sec:'肩袖稳定肌群',pose:'lateral',sets:'3 组 × 30–45 秒',
+ steps:['双臂侧平举至与肩同高，肘微屈，掌心朝下','手背抵住门框 / 墙面持续向外发力，或用另一只手施加反向阻力','保持均匀呼吸与肩胛下沉，维持静态张力至规定时间'],
+ tip:'无器械时练肩的好办法，也可用装满水的瓶子做慢速侧平举。',err:'耸肩、憋气，或抬得过高让斜方肌接管。'},
+
+/* ---------- 手臂 ---------- */
+{p:'arms',n:'杠铃弯举',t:'gym',eq:'直杠 / EZ 杠（EZ 杠对手腕更友好）',lv:1,main:'肱二头肌',sec:'肱肌 · 前臂屈肌',pose:'curl',sets:'4 组 × 8–12 次',
+ steps:['自然站立，双手与肩同宽反握杠铃，大臂贴紧身体两侧并保持不动','呼气仅靠屈肘把杠铃举至胸前，顶峰用力收缩二头 1 秒','吸气用 2–3 秒缓慢下放至手臂几乎伸直，保持张力不锁肘'],
+ tip:'大臂是「固定支点」，只要上臂前后晃，二头就偷懒了。',err:'靠腰后仰甩起重量、下放时直接放松掉张力。'},
+{p:'arms',n:'绳索下压（三头下压）',t:'gym',eq:'龙门架高位滑轮 · 直杆 / 绳索',lv:1,main:'肱三头肌',sec:'肘肌',pose:'pushdown',sets:'3 组 × 12–15 次',
+ steps:['面对龙门架，双手握住直杆，肘部夹紧体侧、上臂垂直不动','呼气只靠伸肘把杆压到大腿前方，底端把杆向两侧分开（绳索版）额外收缩','缓慢还原至前臂约与地面平行，全程别让上臂离开体侧'],
+ tip:'想练三头外侧头用直杆，想加大收缩幅度用绳索。',err:'身体前倾用体重压下去、肘部前移变成「俯身推」。'},
+{p:'arms',n:'哑铃锤式弯举',t:'gym',eq:'哑铃一对',lv:1,main:'肱肌 · 肱桡肌',sec:'肱二头肌 · 前臂',pose:'curl',sets:'3 组 × 12 次 / 侧',
+ steps:['站立，双手垂握哑铃，掌心相对（像握锤子），大臂固定','呼气交替（或同时）屈肘上举，掌心始终保持相对不旋转','顶峰停 1 秒，缓慢下放，全程手腕中立'],
+ tip:'练出「手臂厚度」和前臂线条的关键动作，可安排在弯举日末尾。',err:'上臂随动作前后摆动、借肩把哑铃甩起来。'},
+{p:'arms',n:'仰卧臂屈伸（碎颅者）',t:'gym',eq:'EZ 杠 / 哑铃 · 训练凳',lv:2,main:'肱三头肌长头',sec:'肘肌',pose:'bench',sets:'3 组 × 8–12 次',
+ steps:['仰卧凳上，双手窄握 EZ 杠，手臂向上伸直、略向头顶方向倾斜','保持上臂角度固定不动，仅屈肘把杠铃缓慢下放至额头上方','呼气伸肘推回起始位，顶端不锁死，全程肘尖尽量不大幅外张'],
+ tip:'建议先用轻重量或请人保护，重点在「上臂不动」。',err:'肘部大开、上臂跟着一起动，训练刺激转移到胸与肩。'},
+{p:'arms',n:'钻石（窄距）俯卧撑',t:'home',eq:'无需器械',lv:2,main:'肱三头肌',sec:'胸大肌内侧 · 核心',pose:'pushup',sets:'3 组 × 8–15 次',
+ steps:['双手靠拢，食指与拇指相触形成菱形，置于胸正下方','屈肘下放时肘尖贴近身体两侧，身体保持一条直线','呼气撑起，顶端感受三头收紧，不锁肘'],
+ tip:'难度偏高，可先做跪姿版；手腕不适可把双手略分开。',err:'肘部向外张开变成普通俯卧撑，或塌腰撅臀。'},
+{p:'arms',n:'反握窄距引体',t:'home',eq:'单杠',lv:2,main:'肱二头肌 · 背阔肌',sec:'前臂 · 核心',pose:'pullup',sets:'3 组 × 接近力竭',
+ steps:['双手与肩同宽反握（掌心朝向自己）悬垂，肩胛下沉','呼气屈肘把身体拉起，让上胸接近单杠，肘部贴近身体','缓慢下放至手臂伸直，全程不蹬腿、不摆浪'],
+ tip:'反握是自重训练里对二头刺激最强的动作之一。',err:'下放时完全放松掉手臂，或靠身体晃动借力。'},
+{p:'arms',n:'椅子臂屈伸',t:'home',eq:'稳固椅子 / 台阶（靠墙防滑动）',lv:1,main:'肱三头肌',sec:'三角肌前束 · 胸下部',pose:'dip',sets:'3 组 × 10–15 次',
+ steps:['背对椅子，双手撑在座沿、手指朝前，双脚前伸、臀部贴近椅子','屈肘缓慢下沉至上臂约与地面平行，肩胛保持下沉','呼气撑起至手臂伸直，全程身体贴近椅子不下滑'],
+ tip:'脚越往前伸难度越大；肩前侧不适就缩小下放幅度。',err:'肩耸到耳朵、臀部离椅子太远，肩关节压力剧增。'},
+{p:'arms',n:'毛巾等长弯举',t:'home',eq:'一条毛巾',lv:1,main:'肱二头肌（静态力量）',sec:'前臂',pose:'curl',sets:'3 组 × 30 秒 / 侧',
+ steps:['坐姿，把毛巾绕过同侧大腿下方或踩在脚下，手握住毛巾一端','屈肘约 90°，持续向上发力对抗腿 / 手的反向阻力，保持姿势不动','均匀呼吸维持 30 秒，换另一侧；也可左右交替做动态对抗'],
+ tip:'旅行、办公室无器械时维持手臂泵感的应急练法。',err:'憋气猛拉、身体后仰代偿。'},
+
+/* ---------- 腿部 ---------- */
+{p:'legs',n:'杠铃背蹲（深蹲）',t:'gym',eq:'杠铃 · 深蹲架 · 保护杆',lv:2,main:'股四头肌 · 臀大肌',sec:'腘绳肌 · 核心 · 竖脊肌',pose:'squat',sets:'4 组 × 6–10 次',
+ steps:['杠铃置于斜方肌上部（高杠位），双手握距舒适、肩胛收紧，双脚与肩同宽脚尖略外展','吸气屈髋屈膝同时下蹲，膝盖朝向脚尖方向，躯干保持挺直，蹲至大腿约平行地面或深一点','呼气脚掌踩稳地面、髋膝同时伸展站起，顶端不刻意锁死膝盖'],
+ tip:'全程保持「三点踩地」：大脚趾球、小脚趾球、脚跟；先练好自重深蹲再上杠铃。',err:'膝盖内扣、脚跟离地、下蹲时含胸弓背（ butt wink ）。'},
+{p:'legs',n:'腿举（倒蹬）',t:'gym',eq:'45° 倒蹬机 / 腿举机',lv:1,main:'股四头肌 · 臀大肌',sec:'腘绳肌',pose:'squat',sets:'4 组 × 10–12 次',
+ steps:['坐稳，背部与臀部贴紧靠垫，双脚与肩同宽踩在踏板中部','解开安全扣，吸气屈膝下放至膝盖约 90°（骨盆不离开靠垫为限）','呼气用全脚掌蹬起，顶端保留膝盖微屈，不锁死'],
+ tip:'脚放高偏臀腿后侧、放低偏股四头；比自由深蹲对下背更友好。',err:'下放过深让骨盆卷离靠垫，腰椎承受剪切力。'},
+{p:'legs',n:'罗马尼亚硬拉',t:'gym',eq:'杠铃 / 哑铃',lv:2,main:'腘绳肌 · 臀大肌',sec:'竖脊肌 · 背阔肌',pose:'deadlift',sets:'4 组 × 8–10 次',
+ steps:['站立，双手握铃于大腿前，膝微屈并保持屈膝角度基本不变','吸气以髋为轴「把臀部往后推」，铃体贴腿下放至膝下 / 小腿中段，感受腘绳强烈拉长','呼气伸髋站起，顶端夹紧臀部；背部全程中立'],
+ tip:'这是「髋铰链」不是深蹲，膝盖几乎不往前跑。',err:'弓背、把动作做成下蹲，或下放过低导致腰代偿。'},
+{p:'legs',n:'坐姿腿屈伸',t:'gym',eq:'腿屈伸机',lv:1,main:'股四头肌（孤立）',sec:'—',pose:'legext',sets:'3 组 × 12–15 次',
+ steps:['调整靠背与滚垫，使膝盖转轴对齐机器转轴，滚垫贴于脚踝前侧','呼气伸膝抬起至接近完全伸直，顶峰收紧股四头 1–2 秒','吸气缓慢下放，控制离心，不让配重砸回去'],
+ tip:'适合作为腿部收尾的孤立动作；膝伤人群应谨慎并减小幅度。',err:'用爆发力猛踢、臀部离开座椅借力。'},
+{p:'legs',n:'自重深蹲',t:'home',eq:'无需器械',lv:1,main:'股四头肌 · 臀大肌',sec:'核心 · 腘绳肌',pose:'squat',sets:'4 组 × 15–20 次',
+ steps:['双脚与肩同宽、脚尖略外展，双手可前平举保持平衡','臀部向后坐、同时屈膝下蹲，膝盖与脚尖同向，蹲至大腿接近平行地面','呼气脚跟踩地站起，顶端夹臀，全程挺胸不弓背'],
+ tip:'对着镜子确认膝盖不内扣；想加难度可放慢到 3 秒下蹲或做单腿辅助版。',err:'脚跟抬起、身体过度前趴、膝盖内夹。'},
+{p:'legs',n:'保加利亚分腿蹲',t:'home',eq:'椅子 / 台阶（后脚垫高）',lv:2,main:'股四头肌 · 臀大肌（单侧）',sec:'核心稳定 · 腘绳肌',pose:'lunge',sets:'3 组 × 10 次 / 侧',
+ steps:['背对椅子约一步远，将后脚脚背搭在座面上，前脚向前踩稳','躯干挺直微前倾，垂直下沉至前腿大腿接近平行地面','呼气用前脚脚跟与臀部发力站起，后腿主要负责保持平衡'],
+ tip:'单侧动作能纠正左右力量差；前脚越远越偏臀腿后侧。',err:'前脚跟离地、身体大幅前倾把压力全压在前膝。'},
+{p:'legs',n:'反向弓步',t:'home',eq:'无需器械（可持哑铃加重）',lv:1,main:'臀大肌 · 股四头肌',sec:'核心 · 平衡',pose:'lunge',sets:'3 组 × 12 次 / 侧',
+ steps:['自然站立，双手叉腰或自然垂放，核心收紧','一侧脚向后迈出一大步，前脚掌全脚踩稳，垂直下沉至后膝接近地面','呼气用前腿发力蹬回起始位，左右交替'],
+ tip:'相比向前弓步，反向弓步对膝盖更友好、臀部参与更多。',err:'步幅太小导致前膝过度前移、后膝重重砸地。'},
+{p:'legs',n:'靠墙静蹲',t:'home',eq:'墙面',lv:1,main:'股四头肌（耐力）',sec:'臀部 · 核心',pose:'squat',sets:'3 组 × 45–60 秒',
+ steps:['背贴墙，双脚向前迈出约 40–50 cm、与肩同宽','沿墙下滑至大腿与地面接近平行（膝不适就停在大腿约 45°），膝盖不超过脚尖','保持均匀呼吸、不憋气，维持到规定时间'],
+ tip:'康复与耐力训练常用，膝盖有伤请把角度调浅并咨询医生。',err:'膝盖超过脚尖过多、憋气导致血压升高。'},
+
+/* ---------- 臀部 ---------- */
+{p:'glutes',n:'杠铃臀推 Hip Thrust',t:'gym',eq:'杠铃 · 训练凳 · 护髋垫',lv:2,main:'臀大肌',sec:'腘绳肌 · 核心',pose:'bridge',sets:'4 组 × 8–12 次',
+ steps:['上背（肩胛下沿）靠在凳沿，杠铃垫护垫置于髋部，双脚与肩同宽踩实','吸气先下沉髋部，呼气脚跟蹬地、夹紧臀部把髋顶起至躯干与大腿接近一条直线','顶峰用力夹臀停 1–2 秒，下巴微收、肋骨不外翻，缓慢下放'],
+ tip:'练臀的王牌动作；顶端别用腰去「反弓」顶高，靠臀收缩。',err:'腰椎过度超伸借力、脚离身体太远变成腘绳主导。'},
+{p:'glutes',n:'绳索后踢腿',t:'gym',eq:'龙门架低位滑轮 · 脚踝绑带',lv:1,main:'臀大肌',sec:'腘绳肌',pose:'lunge',sets:'3 组 × 12–15 次 / 侧',
+ steps:['面向龙门架，绑带固定于脚踝，双手扶稳机架，躯干微微前倾','呼气保持膝盖角度基本不变，把腿向后上方顶起，顶峰夹臀 1 秒','吸气缓慢还原，全程骨盆保持稳定不旋转'],
+ tip:'幅度不必追求「踢得高」，重点是臀部主动收缩而非腰后仰。',err:'用下背后仰把腿甩起来、骨盆跟着转。'},
+{p:'glutes',n:'坐姿髋外展',t:'gym',eq:'髋外展机',lv:1,main:'臀中肌 · 臀小肌',sec:'髋部稳定肌群',pose:'abduction',sets:'3 组 × 15–20 次',
+ steps:['坐稳，靠垫贴住大腿外侧，双脚踩踏板，躯干略前倾','呼气缓慢把双腿向外打开到最大可控幅度，顶峰停 1 秒','吸气有控制地合拢，不让配重片直接砸回'],
+ tip:'臀中肌对稳定骨盆、改善膝盖内扣很关键，适合与深蹲搭配。',err:'靠身体后仰甩腿、速度过快完全靠惯性。'},
+{p:'glutes',n:'哑铃罗马尼亚硬拉',t:'gym',eq:'哑铃一对',lv:2,main:'臀大肌 · 腘绳肌',sec:'竖脊肌 · 核心',pose:'deadlift',sets:'4 组 × 10–12 次',
+ steps:['双手持哑铃于大腿前，膝盖微屈固定，背部挺直','以髋为轴把臀部向后推，哑铃贴腿下放至感到臀腿后侧明显拉伸','呼气伸髋夹臀站起，全程哑铃贴近身体'],
+ tip:'比杠铃版更容易上手，适合居家与新手。',err:'做成下蹲、弓背或下放过低。'},
+{p:'glutes',n:'臀桥',t:'home',eq:'瑜伽垫',lv:1,main:'臀大肌',sec:'腘绳肌 · 核心',pose:'bridge',sets:'4 组 × 15–20 次',
+ steps:['仰卧屈膝，双脚与髋同宽踩地、脚跟距臀约一掌，双臂放身体两侧','呼气脚跟踩地、先卷骨盆再顶髋，直到肩—髋—膝成一条斜线','顶峰夹臀停 2 秒，吸气逐节缓慢落下，不直接砸地'],
+ tip:'重点在「顶髋 + 夹臀」，不是把腰往上拱；可单腿进阶。',err:'用腰和下背硬顶、脚放太远变成腘绳抽筋。'},
+{p:'glutes',n:'单腿臀桥',t:'home',eq:'无需器械（瑜伽垫可选）',lv:2,main:'臀大肌（单侧）',sec:'核心抗旋 · 腘绳肌',pose:'bridge',sets:'3 组 × 12 次 / 侧',
+ steps:['仰卧屈膝，一侧脚踩地，另一侧腿伸直或屈膝抬起悬空','呼气用踩地那侧脚跟发力顶髋，保持骨盆水平不歪斜','顶峰夹臀停 1–2 秒，缓慢下放，完成规定次数后换边'],
+ tip:'观察两侧髋是否等高，骨盆一歪说明核心稳定还不够。',err:'骨盆向悬空侧塌陷、靠腰扭转代偿。'},
+{p:'glutes',n:'蚌式开合 Clamshell',t:'home',eq:'瑜伽垫（弹力带可选）',lv:1,main:'臀中肌',sec:'深层髋外旋肌',pose:'bridge',sets:'3 组 × 20 次 / 侧',
+ steps:['侧卧，双膝屈约 45°、双脚并拢，下方手臂枕头，骨盆垂直不后倒','保持双脚相触，呼气像蚌壳一样把上侧膝盖向外上方打开','顶峰停 1 秒，缓慢合拢；可在膝上套弹力带增加阻力'],
+ tip:'激活臀中肌的经典动作，适合放在腿部训练前做激活。',err:'骨盆跟着向后翻、用腰腹扭转代替髋外旋。'},
+{p:'glutes',n:'消防栓式 / 驴踢腿',t:'home',eq:'瑜伽垫',lv:1,main:'臀大肌 · 臀中肌',sec:'核心稳定',pose:'lunge',sets:'3 组 × 15 次 / 侧',
+ steps:['四点跪撑，双手在肩正下方、双膝在髋正下方，背部平直','消防栓式：保持屈膝 90°，把一侧腿向侧上方打开；驴踢腿式：保持屈膝把脚跟朝天花板顶起','顶峰停 1 秒后缓慢还原，全程骨盆不歪、腰不塌'],
+ tip:'幅度小但控制要足，比大幅度甩腿有效得多。',err:'腰椎下塌、靠躯干倾斜把腿「甩」出去。'},
+
+/* ---------- 核心 ---------- */
+{p:'core',n:'绳索跪姿卷腹',t:'gym',eq:'龙门架高位滑轮 · 绳索',lv:2,main:'腹直肌',sec:'腹斜肌',pose:'crunch',sets:'3 组 × 12–15 次',
+ steps:['跪于滑轮前方，双手握绳索置于耳侧 / 头后，髋部固定不动','呼气靠腹肌收缩把躯干向下卷，想象「肋骨往骨盆靠拢」，肘部朝大腿方向','顶峰收紧 1 秒，吸气缓慢伸展还原，全程别用手臂往下拽'],
+ tip:'关键在脊柱逐节卷曲的幅度，而不是把重量压下去多少。',err:'用髋屈肌与手臂拉绳、脖子前伸使劲。'},
+{p:'core',n:'悬垂举腿',t:'gym',eq:'单杠 / 悬垂举腿架',lv:2,main:'下腹 · 髋屈肌',sec:'腹直肌 · 前臂握力',pose:'pullup',sets:'3 组 × 10–15 次',
+ steps:['双手正握单杠悬垂，肩胛下沉，核心收紧避免身体摆动','呼气先卷骨盆（把骨盆后倾），再屈髋把膝盖 / 双腿抬至与地面平行或更高','吸气有控制地下放，脚不触地保持腹部张力'],
+ tip:'做不了直腿先屈膝；只抬腿不卷骨盆，下腹刺激会大打折扣。',err:'靠前后摆荡甩腿、下放时完全放松。'},
+{p:'core',n:'卷腹机（腹肌训练机）',t:'gym',eq:'腹肌卷腹机',lv:1,main:'腹直肌',sec:'腹斜肌',pose:'crunch',sets:'3 组 × 15 次',
+ steps:['调好座椅与配重，胸口贴靠垫、双脚卡稳，双手轻扶把手','呼气靠腹部发力向前下方卷曲躯干，幅度约 30–40°','顶峰停 1 秒，吸气缓慢回位，让配重轻触但不完全放松'],
+ tip:'器械能帮你固定骨盆，很适合新手找到腹肌发力感。',err:'用手拉把手、脖子发力往前顶。'},
+{p:'core',n:'药球俄罗斯转体',t:'gym',eq:'药球 / 实心球 / 哑铃',lv:1,main:'腹斜肌',sec:'腹直肌 · 核心抗旋',pose:'crunch',sets:'3 组 × 20 次（左右各一次计 1）',
+ steps:['坐于垫上，屈膝、双脚可离地，躯干后倾约 45°、背部挺直','双手持球于胸前，呼气以胸椎为轴向一侧转体，把球带到身体外侧','回正后转向另一侧，动作匀速有控制，不靠甩动'],
+ tip:'想更稳可以先双脚踩地；转体来自胸椎而不是只抡胳膊。',err:'弓背驼腰、靠手臂横向猛甩球。'},
+{p:'core',n:'平板支撑',t:'home',eq:'瑜伽垫',lv:1,main:'腹横肌 · 深层核心',sec:'肩部 · 臀部 · 下背',pose:'plank',sets:'3 组 × 45–60 秒',
+ steps:['俯卧，前臂撑地、肘在肩正下方，双脚与髋同宽','抬起身体使头—肩—髋—踝成一条直线，收紧腹部与臀部，微收骨盆','均匀呼吸维持规定时间，视线自然看向双手之间的地面'],
+ tip:'宁可时间短也别塌腰；质量优先于时长，可先从 20–30 秒开始。',err:'塌腰撅臀、耸肩缩脖、憋气硬撑。'},
+{p:'core',n:'仰卧卷腹',t:'home',eq:'瑜伽垫',lv:1,main:'腹直肌上部',sec:'—',pose:'crunch',sets:'3 组 × 15–20 次',
+ steps:['仰卧屈膝，双脚踩地，双手轻放耳侧或交叉于胸前（不要抱头拉颈）','呼气下背贴地，靠腹肌把肩胛骨卷离地面约 10–15 cm，顶峰停 1 秒','吸气缓慢落回，动作幅度不大但始终控制'],
+ tip:'这是「卷」不是「坐起来」，下背始终贴地，避免变成仰卧起坐。',err:'用手拽脖子、腰部离地拱起、猛地弹起。'},
+{p:'core',n:'死虫式 Dead Bug',t:'home',eq:'瑜伽垫（可选）',lv:1,main:'核心稳定 · 腹横肌',sec:'髋屈肌协调',pose:'crunch',sets:'3 组 × 10 次 / 侧',
+ steps:['仰卧，双臂朝天花板伸直，髋膝各屈 90° 呈「桌面位」，下背轻贴地面','呼气缓慢把对侧手与腿同时向远处伸展（右手 + 左腿），快要贴地即可','吸气收回至起始位，换另一侧；全程下背不离开地面'],
+ tip:'腰不好的练核心首选，速度越慢越难、越有效。',err:'腰弓起离地、憋气或手脚伸得过低导致代偿。'},
+{p:'core',n:'登山跑 Mountain Climber',t:'home',eq:'无需器械（瑜伽垫可选）',lv:2,main:'核心 · 髋屈肌',sec:'心肺 · 肩部稳定',pose:'plank',sets:'3 组 × 30–45 秒',
+ steps:['从标准俯撑开始，双手在肩正下方，身体成一条直线','保持肩部稳定，交替把膝盖快速向胸口方向提，脚轻触地即换腿','保持均匀呼吸与骨盆高度稳定，速度循序渐进'],
+ tip:'核心训练兼有氧，也可放慢节奏改成「登山者慢速版」练抗旋。',err:'臀部越抬越高、左右扭胯、肩膀前后晃。'},
+
+/* ---------- 全身 / 有氧 ---------- */
+{p:'fullbody',n:'划船机',t:'gym',eq:'划船机（Rowing Machine）',lv:1,main:'全身约 85% 肌群',sec:'心肺耐力',pose:'row',sets:'20–30 分钟中等强度',
+ steps:['坐上滑座，双脚绑紧踏板，双手正握把手，胫骨竖直、躯干略前倾、手臂伸直','发力顺序：先蹬腿 → 再伸髋 → 最后拉手（腿—髋—手），把手拉至下胸 / 上腹','回程顺序相反：手 → 髋 → 腿，缓慢滑回，保持节奏每分钟约 22–28 桨'],
+ tip:'顺序口诀「蹬、顶、拉；放、俯、收」，别一上来就用胳膊猛拽。',err:'弓背弯腰拉、膝盖过早抬起挡住把手回程。'},
+{p:'fullbody',n:'跑步机间歇跑',t:'gym',eq:'跑步机',lv:1,main:'心肺功能 · 下肢耐力',sec:'核心稳定',pose:'lunge',sets:'20 分钟（快 1 分 / 慢 2 分 循环）',
+ steps:['先以 4–5 km/h 快走热身 3–5 分钟','进入循环：较快配速（约能说短句但不能唱歌）跑 / 快走 1 分钟，再降速慢走 2 分钟恢复','重复 6–7 轮，最后 3 分钟慢走冷身，全程保持挺胸、落地轻'],
+ tip:'间歇比匀速慢跑更高效；新手可把快段降为快走，别抓扶手跑。',err:'全程扶着扶手、步幅过大脚砸地、不做热身冷身。'},
+{p:'fullbody',n:'战绳 Battling Ropes',t:'gym',eq:'战绳（约 9–12 m）',lv:2,main:'全身爆发力 · 核心',sec:'肩部 · 心肺',pose:'jump',sets:'8 组 × 30 秒（组间休息 30–60 秒）',
+ steps:['双脚比肩略宽、屈膝半蹲，核心收紧，双手各握绳端','交替快速上下摆臂制造连续波浪，也可用双臂同时砸绳','保持下盘稳定、躯干不左右晃，全程用 30 秒全力输出'],
+ tip:'强度很高，先练 15–20 秒适应；膝盖不适可减小下蹲幅度。',err:'站得太直、只用手腕甩绳，腰跟着左右扭。'},
+{p:'fullbody',n:'壶铃摆荡 Kettlebell Swing',t:'gym',eq:'壶铃（新手建议 8–16 kg）',lv:2,main:'臀大肌 · 腘绳肌',sec:'核心 · 心肺 · 背阔肌',pose:'deadlift',sets:'4 组 × 20 次',
+ steps:['壶铃置于身前约一脚远，屈髋俯身双手握把，背部挺直','把壶铃向两腿之间「 hike 」回摆，随即 explosively 伸髋夹臀把它甩至胸高','让壶铃自然下摆回到髋铰链姿势，顺势接下一次，手臂只当挂钩'],
+ tip:'动力来自髋部爆发而不是用手把壶铃举起来；先掌握硬拉再练。',err:'做成深蹲或用手臂硬举、下摆时弓背。'},
+{p:'fullbody',n:'开合跳',t:'home',eq:'无需器械',lv:1,main:'全身热身 · 心肺',sec:'肩部 · 小腿 · 核心',pose:'jump',sets:'4 组 × 45 秒',
+ steps:['自然站立，双手垂于体侧，双脚并拢','跳起时双腿向两侧打开、双手经侧上举在头顶轻击','再跳回并拢、双手落回体侧，保持轻落地与稳定节奏'],
+ tip:'经典热身 / 燃脂动作；膝盖不适可改成「左右点步开合」不跳版本。',err:'落地重重砸地、全脚掌僵硬，膝盖内扣。'},
+{p:'fullbody',n:'波比跳 Burpee',t:'home',eq:'无需器械（瑜伽垫可选）',lv:2,main:'全身肌群',sec:'心肺 · 核心 · 爆发力',pose:'jump',sets:'4 组 × 10–15 次',
+ steps:['站立后下蹲双手撑地，双脚向后跳成俯撑姿势（可选做一个俯卧撑）','双脚跳回蹲位，随即用力向上纵跳、双手过头击掌','落地屈膝缓冲，直接进入下一次，保持呼吸节奏'],
+ tip:'强度极高，新手可去掉俯卧撑与纵跳，改成「分步慢速版」。',err:'俯撑时塌腰、落地不缓冲、做到后面动作变形还硬撑。'},
+{p:'fullbody',n:'高抬腿',t:'home',eq:'无需器械',lv:1,main:'心肺 · 下腹',sec:'髋屈肌 · 小腿',pose:'lunge',sets:'4 组 × 30–45 秒',
+ steps:['站立，挺胸收腹，双手可掌心朝下置于腰前作为目标高度','原地快速交替提膝，让大腿抬至与地面接近平行、碰到手掌','前脚掌轻快落地、保持上身稳定不后仰'],
+ tip:'追求频率与轻落地，比追求抬得高更重要；可放慢做成「原地踏步」降强度。',err:'身体后仰、全脚砸地、膝盖没抬起来只跺脚。'},
+{p:'fullbody',n:'深蹲跳 Jump Squat',t:'home',eq:'无需器械',lv:2,main:'股四头肌 · 臀大肌（爆发力）',sec:'核心 · 心肺',pose:'squat',sets:'4 组 × 12 次',
+ steps:['以标准自重深蹲姿势下蹲至大腿约 45–90°，双臂后摆蓄力','呼气脚掌用力蹬地、双臂上摆，身体尽量向上腾空','落地时前脚掌先着地并顺势屈髋屈膝缓冲，立刻接下一次'],
+ tip:'落地一定要「软」，膝不适或体重较大请改做快速深蹲不跳。',err:'落地砸地、膝盖内扣、下蹲过浅只剩弹跳。'}
+];
+EX.forEach((e,i)=>e.id=i);
+
+/* ============ 简笔动作示意图 ============
+   坐标基于 viewBox 0 0 120 120；head 头心 / neck 颈 / hip 髋
+   arms/legs：每条为 [起点, 关节, 末端]；hi：高亮肌群 [x,y,r]；props：简易器材 */
+const POSES = {
+  bench:{head:[28,70],neck:[40,74],hip:[86,78],
+    arms:[[[40,74],[56,56],[60,40]],[[40,80],[54,62],[58,46]]],
+    legs:[[[86,78],[98,92],[100,107]],[[86,78],[92,94],[84,107]]],
+    hi:[[52,76,10],[64,77,7]],
+    props:[{t:'ground'},{t:'rect',x:26,y:80,w:66,h:7,r:3},{t:'line',a:[38,38,84,38],w:4},{t:'circle',x:38,y:38,r:6},{t:'circle',x:84,y:38,r:6}]},
+  pushup:{head:[98,58],neck:[84,66],hip:[40,70],
+    arms:[[[84,66],[86,88],[86,107]],[[84,66],[76,88],[72,107]]],
+    legs:[[[40,70],[24,80],[8,106]],[[40,70],[28,84],[16,107]]],
+    hi:[[70,68,9],[46,71,6]],props:[{t:'ground'}]},
+  pullup:{head:[60,40],neck:[60,54],hip:[60,84],
+    arms:[[[60,54],[44,36],[42,16]],[[60,54],[76,36],[78,16]]],
+    legs:[[[60,84],[52,102],[50,114]],[[60,84],[68,102],[70,114]]],
+    hi:[[47,62,8],[73,62,8]],props:[{t:'line',a:[22,14,98,14],w:4}]},
+  row:{head:[88,42],neck:[76,48],hip:[44,66],
+    arms:[[[76,48],[78,70],[74,88]],[[76,52],[70,72],[66,88]]],
+    legs:[[[44,66],[40,86],[38,106]],[[44,66],[52,86],[56,106]]],
+    hi:[[60,57,9]],
+    props:[{t:'ground'},{t:'line',a:[62,88,80,88],w:5},{t:'circle',x:62,y:88,r:5},{t:'circle',x:80,y:88,r:5}]},
+  press:{head:[60,26],neck:[60,42],hip:[60,76],
+    arms:[[[60,42],[44,28],[42,10]],[[60,42],[76,28],[78,10]]],
+    legs:[[[60,76],[50,96],[48,112]],[[60,76],[70,96],[72,112]]],
+    hi:[[47,45,7],[73,45,7]],props:[{t:'line',a:[30,8,90,8],w:4}]},
+  lateral:{head:[60,26],neck:[60,42],hip:[60,76],
+    arms:[[[60,42],[38,46],[24,52]],[[60,42],[82,46],[96,52]]],
+    legs:[[[60,76],[50,96],[48,112]],[[60,76],[70,96],[72,112]]],
+    hi:[[40,44,7],[80,44,7]],
+    props:[{t:'circle',x:22,y:52,r:5},{t:'circle',x:98,y:52,r:5}]},
+  curl:{head:[60,26],neck:[60,42],hip:[60,76],
+    arms:[[[60,42],[42,58],[46,38]],[[60,42],[78,58],[74,38]]],
+    legs:[[[60,76],[50,96],[48,112]],[[60,76],[70,96],[72,112]]],
+    hi:[[44,51,7],[76,51,7]],
+    props:[{t:'circle',x:46,y:36,r:5},{t:'circle',x:74,y:36,r:5}]},
+  pushdown:{head:[60,24],neck:[60,40],hip:[60,76],
+    arms:[[[60,40],[46,56],[44,76]],[[60,40],[74,56],[76,76]]],
+    legs:[[[60,76],[50,96],[48,112]],[[60,76],[70,96],[72,112]]],
+    hi:[[45,58,7],[75,58,7]],
+    props:[{t:'line',a:[34,14,86,14],w:3},{t:'line',a:[60,14,60,70],w:2},{t:'line',a:[38,74,82,74],w:4}]},
+  squat:{head:[60,22],neck:[60,38],hip:[60,72],
+    arms:[[[60,38],[40,50],[58,58]],[[60,38],[80,50],[62,58]]],
+    legs:[[[60,72],[38,86],[34,108]],[[60,72],[82,86],[86,108]]],
+    hi:[[43,84,9],[77,84,9]],
+    props:[{t:'ground'},{t:'line',a:[34,34,86,34],w:3}]},
+  lunge:{head:[60,20],neck:[58,36],hip:[56,70],
+    arms:[[[58,36],[44,52],[48,68]],[[58,36],[72,52],[68,68]]],
+    legs:[[[56,70],[36,82],[30,106]],[[56,70],[78,84],[90,106]]],
+    hi:[[41,79,8],[74,81,8]],props:[{t:'ground'}]},
+  deadlift:{head:[86,40],neck:[74,46],hip:[46,64],
+    arms:[[[74,46],[72,68],[70,90]],[[74,50],[68,70],[66,90]]],
+    legs:[[[46,64],[44,86],[42,106]],[[46,64],[54,86],[56,106]]],
+    hi:[[54,62,9],[38,78,6]],
+    props:[{t:'ground'},{t:'line',a:[54,92,86,92],w:4},{t:'circle',x:56,y:92,r:7},{t:'circle',x:86,y:92,r:7}]},
+  plank:{head:[96,64],neck:[84,68],hip:[42,72],
+    arms:[[[84,68],[78,88],[70,104]],[[84,70],[88,90],[88,106]]],
+    legs:[[[42,72],[26,82],[10,106]],[[42,72],[30,86],[20,106]]],
+    hi:[[60,73,11]],props:[{t:'ground'}]},
+  crunch:{head:[38,54],neck:[48,60],hip:[84,80],
+    arms:[[[48,60],[36,52],[32,46]],[[48,62],[40,54],[36,50]]],
+    legs:[[[84,80],[68,62],[62,98]],[[84,80],[74,64],[70,98]]],
+    hi:[[60,68,9]],
+    props:[{t:'ground',y:98},{t:'rect',x:16,y:94,w:92,h:6,r:3}]},
+  bridge:{head:[22,80],neck:[36,76],hip:[66,54],
+    arms:[[[36,76],[50,88],[58,94]],[[36,78],[46,90],[52,94]]],
+    legs:[[[66,54],[84,74],[92,94]],[[66,54],[78,76],[84,94]]],
+    hi:[[63,57,10]],props:[{t:'ground',y:96},{t:'rect',x:12,y:92,w:96,h:5,r:3}]},
+  jump:{head:[60,20],neck:[60,38],hip:[60,72],
+    arms:[[[60,38],[38,26],[26,10]],[[60,38],[82,26],[94,10]]],
+    legs:[[[60,72],[42,92],[30,110]],[[60,72],[78,92],[90,110]]],
+    hi:[[60,55,11]],props:[]},
+  dip:{head:[60,32],neck:[60,48],hip:[60,86],
+    arms:[[[60,48],[42,62],[36,42]],[[60,48],[78,62],[84,42]]],
+    legs:[[[60,86],[52,102],[50,114]],[[60,86],[68,102],[70,114]]],
+    hi:[[52,57,7],[68,57,7]],
+    props:[{t:'line',a:[22,40,46,40],w:4},{t:'line',a:[74,40,98,40],w:4}]},
+  superman:{head:[96,70],neck:[84,72],hip:[44,76],
+    arms:[[[84,72],[100,60],[114,54]],[[84,74],[98,64],[110,60]]],
+    legs:[[[44,76],[24,68],[8,62]],[[44,76],[28,72],[12,70]]],
+    hi:[[60,74,10]],props:[{t:'ground',y:96}]},
+  seatedpress:{head:[38,32],neck:[38,48],hip:[38,76],
+    arms:[[[38,48],[56,50],[74,48]],[[38,52],[54,54],[70,52]]],
+    legs:[[[38,76],[60,82],[62,100]],[[38,76],[56,84],[56,100]]],
+    hi:[[48,50,8]],
+    props:[{t:'rect',x:22,y:76,w:26,h:6,r:3},{t:'rect',x:20,y:44,w:6,h:34,r:3},{t:'line',a:[72,40,72,60],w:4},{t:'ground',y:102}]},
+  dbbench:{head:[28,70],neck:[40,74],hip:[86,78],
+    arms:[[[40,74],[56,56],[60,40]],[[40,80],[54,62],[58,46]]],
+    legs:[[[86,78],[98,92],[100,107]],[[86,78],[92,94],[84,107]]],
+    hi:[[52,76,10],[64,77,7]],
+    props:[{t:'ground'},{t:'rect',x:26,y:80,w:66,h:7,r:3},
+      {t:'line',a:[50,38,66,38],w:3},{t:'circle',x:50,y:38,r:5},{t:'circle',x:66,y:38,r:5},
+      {t:'line',a:[48,46,64,46],w:3},{t:'circle',x:48,y:46,r:5},{t:'circle',x:64,y:46,r:5}]},
+  abduction:{head:[60,26],neck:[60,42],hip:[60,72],
+    arms:[[[60,42],[40,54],[36,70]],[[60,42],[80,54],[84,70]]],
+    legs:[[[60,72],[36,84],[26,104]],[[60,72],[84,84],[94,104]]],
+    hi:[[44,78,8],[76,78,8]],
+    props:[{t:'rect',x:36,y:72,w:48,h:8,r:3},{t:'rect',x:32,y:42,w:8,h:32,r:3},{t:'ground',y:108}]},
+  legext:{head:[38,32],neck:[38,48],hip:[38,76],
+    arms:[[[38,48],[50,60],[46,72]],[[38,50],[46,62],[42,74]]],
+    legs:[[[38,76],[62,78],[78,62]],[[38,76],[60,80],[74,66]]],
+    hi:[[58,76,8],[56,80,7]],
+    props:[{t:'rect',x:22,y:76,w:26,h:6,r:3},{t:'rect',x:20,y:44,w:6,h:34,r:3},{t:'line',a:[74,58,84,66],w:3},{t:'ground',y:102}]}
+};
+function poseSVG(key,color){
+  const p=POSES[key]||POSES.squat;
+  const W='rgba(238,243,252,.88)', G='rgba(150,170,200,.42)', GF='rgba(150,170,200,.16)';
+  const path=a=>`<path d="M${a.map(q=>q.join(',')).join(' L')}" fill="none" stroke="${W}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let s=`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
+  s+=`<circle cx="60" cy="60" r="55" fill="${color}" opacity=".055"/>`;
+  (p.props||[]).forEach(o=>{
+    if(o.t==='ground') s+=`<line x1="4" y1="${o.y||108}" x2="116" y2="${o.y||108}" stroke="${G}" stroke-width="1.6" stroke-dasharray="5 5"/>`;
+    if(o.t==='rect') s+=`<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" rx="${o.r||2}" fill="${GF}" stroke="${G}" stroke-width="1.5"/>`;
+    if(o.t==='line') s+=`<line x1="${o.a[0]}" y1="${o.a[1]}" x2="${o.a[2]}" y2="${o.a[3]}" stroke="${G}" stroke-width="${o.w||3}" stroke-linecap="round"/>`;
+    if(o.t==='circle') s+=`<circle cx="${o.x}" cy="${o.y}" r="${o.r}" fill="${GF}" stroke="${G}" stroke-width="1.8"/>`;
+  });
+  (p.legs||[]).forEach(a=>s+=path(a));
+  s+=`<path d="M${p.neck.join(',')} L${p.hip.join(',')}" fill="none" stroke="${W}" stroke-width="9" stroke-linecap="round"/>`;
+  (p.arms||[]).forEach(a=>s+=path(a));
+  (p.hi||[]).forEach(h=>{
+    s+=`<circle cx="${h[0]}" cy="${h[1]}" r="${h[2]*1.75}" fill="${color}" opacity=".14"/>`;
+    s+=`<circle cx="${h[0]}" cy="${h[1]}" r="${h[2]*.62}" fill="${color}" opacity=".92"/>`;
+    s+=`<circle cx="${h[0]}" cy="${h[1]}" r="${h[2]*.28}" fill="#fff" opacity=".55"/>`;
+  });
+  s+=`<circle cx="${p.head[0]}" cy="${p.head[1]}" r="9" fill="${W}"/>`;
+  s+=`</svg>`;
+  return s;
+}
+const POSE_IMG={bench:'bench',dbbench:'bench',seatedpress:'seatedpress',pushup:'pushup',pullup:'pullup',row:'row',press:'press',lateral:'lateral',curl:'curl',pushdown:'pushdown',squat:'squat',lunge:'lunge',deadlift:'deadlift',plank:'plank',crunch:'crunch',bridge:'bridge',jump:'jump',dip:'dip',superman:'superman',abduction:'abduction',legext:'legext',facepull:'facepull'};
+function posePhoto(key){return `<img class="demo-photo" src="images/${POSE_IMG[key]||'squat'}.jpg" alt="动作演示" loading="lazy">`;}
+
+/* ============ 状态 ============ */
+const LS='trainlab_favs_v1';
+let favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem(LS)||'[]'));}catch(e){}
+const state={selected:['chest'],query:'',type:'all',lv:'all',searchResults:null};
+const LVS=['','初级','中级','高级'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const glow=c=>c+'22';
+function save(){try{localStorage.setItem(LS,JSON.stringify([...favs]));}catch(e){}}
+let toastTimer;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1900);}
+
+/* ============ 渲染：部位卡片 / 热门标签 ============ */
+function renderParts(){
+  $('#parts').innerHTML=PARTS.map(p=>{
+    const n=EX.filter(e=>e.p===p.id).length;
+    return `<button class="part ${state.selected.includes(p.id)?'on':''}" data-part="${p.id}" style="--pc:${p.c}">
+      <div class="en">${p.en}</div><h3>${p.name}</h3><div class="ms">${p.ms}</div>
+      <span class="num"><b>${n}</b> 个动作 · 器械+徒手</span>
+      <div class="pic">${posePhoto(p.pose)}</div>
+    </button>`;
+  }).join('');
+  $('#hotTags').innerHTML=['胸','背','肩','手臂','腿','臀','腹肌','减脂'].map(k=>`<button class="tag" data-q="${k}"><b>${k}</b></button>`).join('');
+  $('#statTotal').textContent=EX.length;
+}
+function renderFavCount(){
+  $('#favCnt').textContent=favs.size;
+  $('#favBtn').classList.toggle('has',favs.size>0);
+}
+
+/* ============ 结果计算 ============ */
+function matchParts(q){
+  if(!q) return [];
+  const s=q.trim().toLowerCase();
+  if(!s) return [];
+  return PARTS.filter(p=>
+    p.name.includes(s)||p.en.toLowerCase().includes(s)||p.ms.includes(s)||
+    p.alias.some(a=>a.toLowerCase()===s||a.toLowerCase().includes(s)||s.includes(a.toLowerCase()))
+  ).map(p=>p.id);
+}
+function getList(){
+  let list;
+  if(state.searchResults){ // 具体动作名搜索（跨部位）
+    list=state.searchResults;
+  }else{
+    list=EX.filter(e=>state.selected.includes(e.p));
+  }
+  if(state.type!=='all') list=list.filter(e=>e.t===state.type);
+  if(state.lv!=='all') list=list.filter(e=>e.lv===Number(state.lv));
+  return list;
+}
+function renderResult(){
+  const list=getList();
+  const isSearch=!!state.searchResults;
+  const titleEl=$('#resultTitle');
+  if(isSearch){
+    titleEl.innerHTML=`搜索 <span>“${esc(state.query)}”</span><em>找到 ${list.length} 个动作（跨部位）</em>`;
+  }else if(state.selected.length===0){
+    titleEl.innerHTML=`请先在上方<span>选择训练部位</span><em>或直接搜索动作名称</em>`;
+  }else{
+    const names=state.selected.map(id=>PMAP[id].name).join(' + ');
+    titleEl.innerHTML=`<span>${names}</span><em>共 ${list.length} 个动作 · ${list.filter(e=>e.t==='gym').length} 个器械 / ${list.filter(e=>e.t==='home').length} 个徒手</em>`;
+  }
+  const grid=$('#grid');
+  if(!list.length){
+    grid.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="big"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg></div><h3>没有匹配到动作</h3><div>换个部位关键词，或把筛选条件调回「全部」试试</div></div>`;
+    return;
+  }
+  grid.innerHTML=list.map(e=>{
+    const p=PMAP[e.p];
+    return `<article class="ex" data-id="${e.id}" style="--glow:${glow(p.c)}">
+      <div class="ex-vis">
+        <span class="type ${e.t}">${e.t==='gym'?'<i class="tdot"></i> 器械训练':'<i class="tdot"></i> 徒手 / 自重'}</span>
+        ${isSearch?`<span class="part-tag">${p.name}</span>`:''}
+        ${posePhoto(e.pose)}
+        <button class="fav ${favs.has(e.id)?'on':''}" data-fav="${e.id}" title="收藏">${favs.has(e.id)?'♥':'♡'}</button>
+      </div>
+      <div class="ex-body">
+        <h3>${esc(e.n)}</h3>
+        <div class="ex-meta">
+          <span class="lv">${[1,2,3].map(i=>`<i class="${i<=e.lv?'f':''}"></i>`).join('')} ${LVS[e.lv]}</span>
+          <span>·</span><span>${esc(e.main)}</span>
+        </div>
+        <div class="ex-eq"><b>器材</b><span>${esc(e.eq)}</span></div>
+        <div class="ex-main"><b>协同</b> ${esc(e.sec)}</div>
+        <div class="ex-foot"><span class="sets">${esc(e.sets)}</span><span class="more">完整做法 →</span></div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+/* ============ 详情弹窗 ============ */
+function openDetail(id){
+  const e=EX.find(x=>x.id===id); if(!e) return;
+  const p=PMAP[e.p];
+  $('#modal').style.setProperty('--pc',p.c);
+  $('#modal').style.setProperty('--glow',glow(p.c));
+  $('#modal').innerHTML=`
+    <div class="modal-head">
+      <div class="m-pic">${posePhoto(e.pose)}</div>
+      <div class="m-hd">
+        <h2>${esc(e.n)}</h2>
+        <div class="m-chips">
+          <span class="chip pc">${p.name} · ${p.en}</span>
+          <span class="chip ${e.t}">${e.t==='gym'?'<i class="tdot"></i> 器械训练':'<i class="tdot"></i> 徒手 / 自重'}</span>
+          <span class="chip">${[1,2,3].map(i=>`<i style="color:${i<=e.lv?'#ff8a4c':'#55607a'}">●</i>`).join('')} ${LVS[e.lv]}</span>
+        </div>
+        <div style="margin-top:14px;font-size:13px;color:var(--tx2)">${esc(e.eq)}</div>
+      </div>
+      <button class="m-close" data-close>✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="m-grid">
+        <div class="info-box"><div class="k">主练肌群</div><div class="v">${esc(e.main)}</div></div>
+        <div class="info-box"><div class="k">协同肌群</div><div class="v">${esc(e.sec)}</div></div>
+        <div class="info-box"><div class="k">建议组数 / 次数</div><div class="v" style="color:var(--home)">${esc(e.sets)}</div></div>
+        <div class="info-box"><div class="k">所需器材</div><div class="v"><small>${esc(e.eq)}</small></div></div>
+      </div>
+      <div class="blk"><h4>动作步骤</h4><ol class="steps">${e.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+      <div class="blk">
+        <h4>关键要点与常见错误</h4>
+        <div class="note ok"><b>✓ 要点</b><span>${esc(e.tip)}</span></div>
+        <div class="note no"><b>✕ 别这样</b><span>${esc(e.err)}</span></div>
+      </div>
+      <div class="m-actions">
+        <button class="btn ${favs.has(e.id)?'btn-primary':''}" data-fav="${e.id}">${favs.has(e.id)?'♥ 已收藏':'♡ 收藏这个动作'}</button>
+        <button class="btn" data-copy="${e.id}">⧉ 复制动作要点</button>
+        <button class="btn" data-close>关闭</button>
+      </div>
+    </div>`;
+  $('#overlay').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){$('#overlay').classList.remove('show');document.body.style.overflow='';}
+
+/* ============ 训练计划 ============ */
+function buildPlan(){
+  const parts=(state.searchResults?[...new Set(state.searchResults.map(e=>e.p))]:state.selected.length?state.selected:PARTS.map(p=>p.id));
+  const pick=(arr,n)=>arr.slice().sort(()=>Math.random()-.5).slice(0,n);
+  let html=`<div class="modal-head" style="padding:22px 26px">
+      <div class="m-hd"><h2>今日训练计划</h2><div style="font-size:12.5px;color:var(--tx2);margin-top:6px">依据当前选择自动生成 · ${parts.length} 个部位 · 器械与徒手搭配</div></div>
+      <button class="m-close" data-close>✕</button></div><div class="modal-body">`;
+  parts.forEach(pid=>{
+    const p=PMAP[pid];
+    const all=EX.filter(e=>e.p===pid);
+    const g=pick(all.filter(e=>e.t==='gym'),2), h=pick(all.filter(e=>e.t==='home'),2);
+    const rows=[...g,...h];
+    html+=`<div class="plan-sec"><h4><span class="dot" style="--pc:${p.c};background:${p.c}"></span>${p.name} <span style="font-weight:500;color:var(--tx3);font-size:11.5px">${p.ms}</span></h4>
+      <table class="plan"><thead><tr><th style="width:38%">动作</th><th style="width:16%">类型</th><th style="width:30%">组数 × 次数</th><th>器材</th></tr></thead><tbody>
+      ${rows.map(e=>`<tr><td>${esc(e.n)}</td><td><span class="tp ${e.t}">${e.t==='gym'?'器械':'徒手'}</span></td><td>${esc(e.sets)}</td><td style="font-size:11.5px">${esc(e.eq)}</td></tr>`).join('')}
+      </tbody></table></div>`;
+  });
+  html+=`<div class="plan-tip"><b>执行建议</b><br>
+    · 训练前 5–8 分钟动态热身（开合跳、关节绕环、轻重量预组）；训练后静态拉伸目标肌群。<br>
+    · 复合动作组间休息 90–120 秒，孤立 / 徒手动作 45–60 秒；重量选择以最后 2 次仍可保持标准动作为准。<br>
+    · 同一部位建议间隔 48 小时再练；如出现关节疼痛请立即停止并降低难度。<br>
+    · 点击「换一批」可重新随机组合动作。</div>
+    <div class="m-actions" style="margin-top:16px">
+      <button class="btn btn-primary" data-plan>换一批</button>
+      <button class="btn" data-copyplan>⧉ 复制计划文本</button>
+      <button class="btn" data-close>关闭</button>
+    </div></div>`;
+  $('#modal').innerHTML=html;
+  $('#overlay').classList.add('show');
+  document.body.style.overflow='hidden';
+  window.__planParts=parts;
+}
+function planText(){
+  const parts=window.__planParts||state.selected;
+  let t='【肌动 TRAIN LAB · 今日训练计划】\n';
+  parts.forEach(pid=>{
+    const p=PMAP[pid];const all=EX.filter(e=>e.p===pid);
+    const pick=(a,n)=>a.slice().sort(()=>Math.random()-.5).slice(0,n);
+    t+=`\n■ ${p.name}（${p.ms}）\n`;
+    [...pick(all.filter(e=>e.t==='gym'),2),...pick(all.filter(e=>e.t==='home'),2)].forEach(e=>{
+      t+=`  · [${e.t==='gym'?'器械':'徒手'}] ${e.n}｜${e.sets}｜器材：${e.eq}\n`;
+    });
+  });
+  t+='\n热身 5–8 分钟，复合动作组间休息 90–120 秒，训练后拉伸；动作不适立即停止。\n';
+  return t;
+}
+
+/* ============ 收藏抽屉 ============ */
+function renderDrawer(){
+  const arr=[...favs].map(id=>EX.find(e=>e.id===id)).filter(Boolean);
+  $('#drawerBody').innerHTML=arr.length?arr.map(e=>{
+    const p=PMAP[e.p];
+    return `<div class="fav-item" data-open="${e.id}" style="--glow:${glow(p.c)}">
+      <div class="mini">${posePhoto(e.pose)}</div>
+      <div class="txt"><b>${esc(e.n)}</b><span>${p.name} · ${e.t==='gym'?'器械':'徒手'} · ${LVS[e.lv]}</span></div>
+      <button class="del" data-delfav="${e.id}" title="移除">✕</button>
+    </div>`;
+  }).join('')+`<div style="font-size:12px;color:var(--tx3);text-align:center;padding:14px 0">共 ${arr.length} 个动作 · 点击可查看完整做法</div>`
+   :`<div class="empty" style="padding:50px 12px"><div class="big">♡</div><h3>还没有收藏</h3><div>点击动作卡片右下角的心形即可收藏</div></div>`;
+}
+function toggleFav(id){
+  if(favs.has(id)){favs.delete(id);toast('已取消收藏');}else{favs.add(id);toast('♥ 已加入收藏');}
+  save();renderFavCount();renderResult();renderDrawer();
+  if($('#overlay').classList.contains('show')&&$('#modal').querySelector(`[data-fav="${id}"]`)) openDetail(id);
+}
+
+/* ============ 搜索 ============ */
+function doSearch(scroll){
+  const q=$('#search').value.trim();
+  state.query=q;
+  if(!q){
+    state.searchResults=null;
+    if(!state.selected.length) state.selected=['chest'];
+    renderParts();renderResult();
+    return;
+  }
+  const hit=matchParts(q);
+  if(hit.length){
+    state.selected=hit; state.searchResults=null;
+    renderParts();renderResult();
+    toast('已定位：'+hit.map(id=>PMAP[id].name).join('、'));
+  }else{
+    const ql=q.toLowerCase();
+    const res=EX.filter(e=>(e.n+e.eq+e.main+e.sec+PMAP[e.p].name+PMAP[e.p].ms).toLowerCase().includes(ql));
+    if(res.length){state.searchResults=res;renderResult();toast(`找到 ${res.length} 个相关动作`);}
+    else{state.searchResults=[];renderResult();toast('没有找到相关部位或动作');}
+  }
+  if(scroll) $('#resultSec').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function quickSearch(q,scroll){
+  $('#search').value=q; doSearch(scroll);
+}
+
+/* ============ 复制 ============ */
+function copyText(txt,msg){
+  const done=()=>toast(msg||'已复制到剪贴板');
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done).catch(()=>fallback());}
+  else fallback();
+  function fallback(){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('复制失败，请手动选择文本');}ta.remove();}
+}
+
+/* ============ 事件 ============ */
+document.addEventListener('click',ev=>{
+  const t=ev.target;
+  const pt=t.closest('.ptab');
+  if(pt){switchView(pt.dataset.v);return;}
+  if(t.closest('#bmiGo')){calcBMI();return;}
+  if(t.closest('#bulkCheck')){doCheck('bulk');return;}
+  if(t.closest('#cutCheck')){doCheck('cut');return;}
+  const anaB=t.closest('#anaSwitch button');
+  if(anaB){anaSide=anaB.dataset.side;renderAnatomy();return;}
+  const mus=t.closest('[data-muscle]');
+  if(mus){anaSel=mus.dataset.muscle;renderAnatomy();return;}
+  const bcopy=t.closest('[data-copy]');
+  if(bcopy&&bcopy.dataset.copy==='谭成义'){copyText('谭成义','名字已复制，去平台搜索关注吧');return;}
+  const partBtn=t.closest('[data-part]');
+  if(partBtn){
+    const id=partBtn.dataset.part;
+    $('#search').value='';state.query='';state.searchResults=null;
+    if(state.selected.includes(id)) state.selected=state.selected.filter(x=>x!==id);
+    else state.selected=[...state.selected,id];
+    renderParts();renderResult();return;
+  }
+  const tag=t.closest('[data-q]');
+  if(tag){quickSearch(tag.dataset.q,true);return;}
+  const tab=t.closest('.tab');
+  if(tab){state.type=tab.dataset.t;$('#typeTabs').querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b===tab));renderResult();return;}
+  const fb=t.closest('[data-fav]');
+  if(fb){ev.stopPropagation();toggleFav(Number(fb.dataset.fav));return;}
+  const del=t.closest('[data-delfav]');
+  if(del){ev.stopPropagation();favs.delete(Number(del.dataset.delfav));save();renderFavCount();renderResult();renderDrawer();toast('已移除');return;}
+  const open=t.closest('[data-open]');
+  if(open){$('#drawer').classList.remove('show');openDetail(Number(open.dataset.open));return;}
+  const cp=t.closest('[data-copy]');
+  if(cp){const e=EX.find(x=>x.id===Number(cp.dataset.copy));copyText(`【${e.n}】\n部位：${PMAP[e.p].name}｜${e.t==='gym'?'器械':'徒手'}｜难度：${LVS[e.lv]}\n器材：${e.eq}\n主练：${e.main}｜协同：${e.sec}\n建议：${e.sets}\n步骤：\n${e.steps.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n要点：${e.tip}\n常见错误：${e.err}`,'动作要点已复制');return;}
+  const cpl=t.closest('[data-copyplan]');
+  if(cpl){copyText(planText(),'训练计划已复制');return;}
+  const pl=t.closest('[data-plan]');
+  if(pl){buildPlan();toast('已重新生成组合');return;}
+  const close=t.closest('[data-close]');
+  if(close){closeModal();return;}
+  const card=t.closest('.ex');
+  if(card){openDetail(Number(card.dataset.id));return;}
+});
+$('#overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('#drawer').classList.remove('show');}});
+$('#search').addEventListener('input',()=>doSearch(false));
+$('#search').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch(true);});
+$('#searchBtn').addEventListener('click',()=>doSearch(true));
+$('#lvSel').addEventListener('change',e=>{state.lv=e.target.value;renderResult();});
+$('#planBtn').addEventListener('click',buildPlan);
+$('#favBtn').addEventListener('click',()=>{renderDrawer();$('#drawer').classList.add('show');});
+$('#drawerClose').addEventListener('click',()=>$('#drawer').classList.remove('show'));
+$('#bmiGo').addEventListener('click',calcBMI);
+['#bmiH','#bmiW','#bmiAge'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')calcBMI();}));
+
+
+/* ============ 每次打开随机激励语 ============ */
+const MOTIVATIONS=[
+ '今天的汗水，是明天的肌肉。',
+ '别等有状态再练，练着练着状态就来了。',
+ '每一次力竭，都是变强的开始。',
+ '你流的汗，都会变成想要的样子。',
+ '最难的那一刻，正是进步在发生。',
+ '训练不会骗你，付出会被身体记住。',
+ '与其羡慕别人，不如做好今天的自己。',
+ '核心稳一点，人生就稳一点。',
+ '今天多做一个，明天就多一分力量。',
+ '身材是顺便的，健康才是目的。',
+ '别让借口比动作还多。',
+ '肌肉生长的秘诀：再来一组。',
+ '每一次深蹲，都在夯实生活的底气。',
+ '坚持不是硬撑，是找到节奏继续走。',
+ '今天的坚持，换来明天的从容。',
+ '重量会落地，进步会留下。',
+ '别怕慢，只怕站着不动。',
+ '把训练当成和自己的约定。',
+ '有力量的身体，才有自由的人生。',
+ '每一个不曾流汗的日子，都是对天赋的辜负。',
+ '练就完事了，答案交给时间。',
+ '今天的疲惫，是明天的线条。',
+ '进步藏在无人看见的第 8 次重复里。',
+ '不比较，只超越昨天的自己。',
+ '想放弃的时候，再坚持 10 秒。',
+ '身体会记得你每一次认真训练。',
+ '好身材没有捷径，只有日复一日。',
+ '让汗水替你说话。',
+ '现在开始，永远不晚。',
+ '你以为的极限，其实还可以再进一步。'
+];
+function renderMotivation(){
+  let prev=-1;try{prev=Number(localStorage.getItem('trainlab_quote')||-1);}catch(e){}
+  let i=Math.floor(Math.random()*MOTIVATIONS.length);
+  if(i===prev) i=(i+1)%MOTIVATIONS.length;
+  try{localStorage.setItem('trainlab_quote',String(i));}catch(e){}
+  $('#motivation').textContent='「 '+MOTIVATIONS[i]+' 」';
+}
+
+/* ==================== BMI 与饮食 ==================== */
+const BMI_META={
+  thin  :{name:'偏瘦 · 需要增重',color:'#5aa9ff',desc:'体重偏低。重点是把肌肉量练上来，而不是一味多吃。建议力量训练为主，配合小幅热量盈余，蛋白质务必吃够。'},
+  normal:{name:'正常 · 保持塑形',color:'#b9f24d',desc:'体重处在健康区间。目标是保住肌肉、控制体脂，三餐规律、均衡饮食加规律训练即可，别用极端节食伤害代谢。'},
+  over  :{name:'超重 · 温和减脂',color:'#ff8a4c',desc:'已经超出正常范围。建议制造温和热量缺口，提高蛋白质比例，配合有氧与力量训练，稳步下降更不容易反弹。'},
+  obese :{name:'肥胖 · 科学减脂',color:'#ff5a36',desc:'减脂优先级最高，但不建议极端断食。先从调整饮食结构入手，配合低冲击有氧循序渐进；如有基础疾病请先咨询医生。'}
+};
+function bmiCategory(b){
+  if(b<18.5) return 'thin';
+  if(b<24)   return 'normal';
+  if(b<28)   return 'over';
+  return 'obese';
+}
+const DIETS={
+  thin:{img:'images/diet-bulk.png',cap:'增肌餐 · 热量盈余',
+    title:'增肌为主，把肌肉练回来',
+    lead:'偏瘦不是"吃得多就行"，而是要在力量训练的基础上，每天多摄入 250–400 kcal，优先长肌肉而不是长脂肪。',
+    macro:[['碳水','50%','米饭 / 面 / 燕麦'],['蛋白质','25%','每公斤体重 1.6–2.0 g'],['脂肪','25%','坚果 / 橄榄油 / 蛋黄']],
+    meals:[['早餐','燕麦 + 牛奶 + 鸡蛋 + 香蕉'],['午餐','米饭 + 鸡胸/牛肉 + 蔬菜 + 一点橄榄油'],['加餐','全麦面包 + 花生酱 + 酸奶'],['晚餐','意面/土豆 + 鱼或瘦肉 + 蔬菜']],
+    note:'小贴士：体重每周涨 0.25–0.5 kg 比较合适；涨太快多半是脂肪。力量训练循序渐进，蛋白质一定要吃够。'},
+  normal:{img:'images/diet-balance.png',cap:'均衡餐 · 维持塑形',
+    title:'均衡饮食，维持住就是赢',
+    lead:'体重正常时，目标是把体脂控制住、把肌肉保住。三餐规律，宏量营养素均衡分配即可。',
+    macro:[['碳水','45%','粗细搭配'],['蛋白质','25%','每公斤体重 1.2–1.6 g'],['脂肪','30%','优质脂肪为主']],
+    meals:[['早餐','全麦面包 + 鸡蛋 + 牛奶 + 水果'],['午餐','糙米/杂粮饭 + 鸡胸/鱼 + 大量蔬菜'],['加餐','酸奶或坚果 + 一份水果'],['晚餐','适量主食 + 瘦肉/豆制品 + 蔬菜']],
+    note:'小贴士：别靠"不吃主食"来维持体重。每周 2–3 次力量训练加适量有氧，腰围比体重更值得关注。'},
+  over:{img:'images/diet-cut.png',cap:'减脂餐 · 温和缺口',
+    title:'温和减脂，稳步下降不反弹',
+    lead:'每天制造 300–500 kcal 的热量缺口，蛋白质拉高、碳水适当减少，配合力量加有氧，尽量保住肌肉。',
+    macro:[['碳水','35%','多选慢碳'],['蛋白质','35%','每公斤体重 1.6–2.0 g'],['脂肪','30%','控油少糖']],
+    meals:[['早餐','燕麦 + 鸡蛋 + 无糖豆浆'],['午餐','糙米/杂粮饭（减量）+ 鸡胸/鱼虾 + 蔬菜'],['加餐','希腊酸奶或水果 + 少量坚果'],['晚餐','以蔬菜 + 优质蛋白为主，主食少量']],
+    note:'小贴士：每周减 0.5% 左右体重为宜。先戒掉含糖饮料和夜宵，往往比盲目节食更有效。'},
+  obese:{img:'images/diet-cut.png',cap:'控脂餐 · 循序渐进',
+    title:'先把饮食结构理顺，再谈减重',
+    lead:'不建议极端断碳或断食。先从去掉含糖饮料、油炸和高热量零食开始，用高蛋白加高纤维顶住饥饿感。',
+    macro:[['碳水','30%','以慢碳为主'],['蛋白质','35%','每餐都有优质蛋白'],['脂肪','35%','控制总量和质量']],
+    meals:[['早餐','燕麦/杂粮粥 + 鸡蛋 + 牛奶'],['午餐','杂粮饭（半碗）+ 鸡胸/鱼/豆腐 + 双份蔬菜'],['加餐','低糖水果 + 无糖酸奶'],['晚餐','蔬菜 + 优质蛋白为主，少油少盐']],
+    note:'小贴士：优先选快走、椭圆机、游泳等低冲击有氧，保护膝盖。如有基础疾病请先咨询医生。'}
+};
+const BLOGGER_REASON={
+  thin:'你自己就是从"连一个俯卧撑都撑不起来"的瘦弱起点练起来的，主推科学增肌——先质量再重量、先力线再行程，蛋白质每公斤体重 2 g 以上。对偏瘦、想健壮又怕练伤的人特别有参考价值。',
+  normal:'"谭式体系"强调动作质量和渐进负荷，把每个动作的角度、节奏、组间歇都抠到位。已经有基础、想把体型练得更精致的人，照他的思路复盘最有效。',
+  over:'他把饮食当成"营养分配"而不是"少吃"：高碳日与低碳日循环、蛋白质始终拉高。这种思路完全能迁移到减脂——重点不是饿，而是把营养结构吃对。',
+  obese:'他的理念是"好好吃饭、好好睡觉、好好训练、好好生活"，不极端、不自虐。大体重减脂最怕半途而废，这种能长期坚持的科学打法反而最适合你。'
+};
+const CARBS={
+  fast:{img:'images/fastcarb.png',
+    desc:'升糖快、吸收迅速。适合训练后快速补充糖原，但日常吃多了容易囤积脂肪。',
+    foods:[['白米饭','消化快，训练后补糖原效率高'],['白面包 / 馒头','精制碳水，吸收迅速'],['香蕉','方便携带，运动前后补能量'],['土豆泥 / 白面条','升糖较快，饱腹感一般'],['蜂蜜 / 含糖饮料','升糖最快，仅适合运动中补给'],['蛋糕 / 甜点','快碳加高脂，减脂期尽量避开']],
+    foot:'<b>什么时候吃：</b>力量训练后 30–60 分钟内、长时间有氧途中补给；减脂期日常主食建议换成慢碳。'},
+  slow:{img:'images/slowcarb.png',
+    desc:'升糖平缓、饱腹感强，血糖稳定不容易饿，是减脂期主食的首选。',
+    foods:[['燕麦','富含 β-葡聚糖，饱腹久、稳血糖'],['糙米 / 杂粮饭','保留麸皮，膳食纤维高'],['红薯 / 紫薯','替代精米面，血糖更平稳'],['玉米','粗纤维，嚼着吃更抗饿'],['藜麦','优质植物蛋白加复合碳水'],['全麦面包','比白面包升糖慢得多']],
+    foot:'<b>什么时候吃：</b>减脂期日常主食、训练前 1–2 小时；和蛋白质一起吃，血糖更平稳。'}
+};
+function renderCarbs(){
+  $('#carbGrid').innerHTML=Object.entries(CARBS).map(([k,c])=>`
+    <div class="carb-card ${k}">
+      <div class="carb-head-img"><img src="${c.img}" alt="${k==='fast'?'快碳食物':'慢碳食物'}" loading="lazy"><span class="lbl">${k==='fast'?'快碳 · 高 GI':'慢碳 · 低 GI'}</span></div>
+      <div class="carb-body">
+        <h3>${k==='fast'?'快碳：快速供能':'慢碳：稳定供能'}</h3>
+        <div class="desc">${c.desc}</div>
+        <ul class="food-list">${c.foods.map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join('')}</ul>
+        <div class="carb-foot">${c.foot}</div>
+      </div>
+    </div>`).join('');
+}
+function calcBMI(){
+  const h=parseFloat($('#bmiH').value), w=parseFloat($('#bmiW').value);
+  const age=$('#bmiAge').value.trim(), sex=$('#bmiSex').value;
+  if(!(h>0)||!(w>0)){toast('请先输入身高和体重');return;}
+  const m=h/100, b=w/(m*m);
+  if(!isFinite(b)||b<8||b>80){toast('身高或体重数值看起来不太对，请检查');return;}
+  const cat=bmiCategory(b), meta=BMI_META[cat], d=DIETS[cat];
+  const pin=Math.max(0,Math.min(100,(b-15)/20*100));
+  const ov=$('#bmiOverview');
+  ov.style.setProperty('--bc',meta.color);
+  ov.innerHTML=`
+    <div class="bmi-num-box">
+      <div class="bmi-num">${b.toFixed(1)}</div>
+      <div class="bmi-unit">BMI · kg/m²</div>
+      <div class="bmi-level">${meta.name}</div>
+    </div>
+    <div class="bmi-detail">
+      <h3>${meta.name}</h3>
+      <p>${meta.desc}</p>
+      <div class="bmi-scale-wrap">
+        <div class="bmi-scale"><div class="bmi-pin" style="left:${pin}%"></div></div>
+        <div class="bmi-scale-lb"><span>15</span><span>偏瘦</span><span>正常</span><span>超重</span><span>肥胖</span><span>35</span></div>
+      </div>
+      <div class="bmi-stats">
+        <span class="bmi-stat">身高 <b>${h} cm</b></span>
+        <span class="bmi-stat">体重 <b>${w} kg</b></span>
+        <span class="bmi-stat">性别 <b>${sex==='m'?'男':'女'}</b></span>
+        <span class="bmi-stat">年龄 <b>${age||'—'}</b></span>
+        <span class="bmi-stat">健康体重区间 <b>${(18.5*m*m).toFixed(1)}–${(23.9*m*m).toFixed(1)} kg</b></span>
+      </div>
+    </div>`;
+  $('#dietGrid').innerHTML=`
+    <div class="diet-photo"><img src="${d.img}" alt="${d.cap}"><div class="cap">${d.cap}</div></div>
+    <div class="diet-body">
+      <h3>${d.title}</h3>
+      <p class="lead">${d.lead}</p>
+      <div class="macro-row">${d.macro.map(x=>`<div class="macro"><div class="k">${x[0]}</div><div class="v" style="color:${meta.color}">${x[1]}</div><div class="s">${x[2]}</div></div>`).join('')}</div>
+      <ul class="meals">${d.meals.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul>
+      <div class="diet-note">${d.note}</div>
+    </div>`;
+  $('#bloggerBox').innerHTML=`
+    <div class="blogger-card">
+      <div class="blogger-photo"><img src="images/gym-banner.png" alt="健身训练"><span class="badge">为你推荐</span></div>
+      <div class="blogger-body">
+        <h3>谭成义 <span class="verify">科学训练派</span></h3>
+        <div class="blogger-tags">
+          <span class="chip">自然古典健美</span>
+          <span class="chip gym">力量训练</span>
+          <span class="chip">增肌塑形</span>
+          <span class="chip">健身教练</span>
+        </div>
+        <div class="why"><b>为什么推荐给你：</b>${BLOGGER_REASON[cat]}</div>
+        <div class="blogger-facts">
+          <span>中国首位自然古典健美职业卡</span><span>合肥私教 · 教龄十年</span><span>"谭式体系"</span><span>抖音约 151 万粉丝</span>
+        </div>
+        <div class="blogger-quote">"好好吃饭，好好睡觉，好好训练，好好生活。" —— 谭成义</div>
+        <div class="blogger-search"><span>去关注：</span><button class="btn" data-copy="谭成义">⧉ 复制名字去搜索</button></div>
+      </div>
+    </div>`;
+  $('#bmiResult').hidden=false;
+  $('#bmiResult').scrollIntoView({behavior:'smooth',block:'start'});
+}
+/* ==================== 增肌 / 减脂挑战 ==================== */
+const CHALLENGES={
+  bulk:{
+    goal:[[12,'周计划'],['+3~6','kg 目标增重'],['8','大训练日/周'],['1.6~2.2g','每 kg 蛋白']],
+    aside:{img:'images/diet-bulk.png',tag:'增肌 · 热量盈余',name:'增肌挑战',desc:'小幅热量盈余 + 足量蛋白质 + 渐进超负荷，是长肌肉的三件套。目标每月增重 1–2 kg，其中尽量多是肌肉而不是脂肪。',tip:'每周称重取平均值，涨太快（>0.5kg/周）说明热量过高，容易长肥肉。'},
+    weeks:[
+      {n:'W1',t:'第 1–2 周 · 打基础',sub:'适应期 · 建立动作模式',li:['<b>训练：</b>全身训练 3 次/周，先学标准动作，重量从轻开始','<b>饮食：</b>热量盈余 +200 kcal，蛋白 1.6g/kg','<b>重点：</b>记录每组重量和次数，养成训练日志习惯']},
+      {n:'W2',t:'第 3–6 周 · 加负荷',sub:'渐进超负荷 · 稳步加重',li:['<b>训练：</b>改上下肢分化 4 次/周，每周每个动作多加 1 次或 2.5kg','<b>饮食：</b>盈余 +300 kcal，训练日前后安排碳水','<b>重点：</b>大肌群复合动作为主：深蹲、卧推、划船、硬拉']},
+      {n:'W3',t:'第 7–10 周 · 冲强度',sub:'接近力竭 · 容量顶峰',li:['<b>训练：</b>5 分化，主力动作 4–6 组，最后 2 次接近力竭','<b>饮食：</b>盈余 +300~400 kcal，睡前加酪蛋白/牛奶','<b>重点：</b>保证每晚 7–9 小时睡眠，肌肉在休息时长']},
+      {n:'W4',t:'第 11–12 周 · 巩固复盘',sub:'拍照对比 · 调整下一轮',li:['<b>训练：</b>维持强度，可安排 1 周减量周（Deload）消除疲劳','<b>饮食：</b>若腰围涨太多，热量回调到维持水平','<b>重点：</b>同角度同光线拍正面/侧面照，对比起始照片']}
+    ],
+    tip:'💡 增肌黄金公式：肌肉增长 = 渐进加重量 + 足够蛋白 + 充足睡眠。三者缺一，效果都会大打折扣。体重每周涨 0.25–0.5% 是最理想的速度。'
+  },
+  cut:{
+    goal:[[12,'周计划'],['-5~10','% 体脂下降'],['0.5~1','kg 周均减重'],['1.8~2.5g','每 kg 蛋白']],
+    aside:{img:'images/diet-cut.png',tag:'减脂 · 热量缺口',name:'减脂挑战',desc:'减脂的核心是制造热量缺口，同时保住宝贵的肌肉。缺口控制在每日 300–500 kcal，配合力量训练，瘦得稳、不反弹。',tip:'别只看体重！每周称重 + 量腰围 + 拍照三结合，体重不动但腰围小了也是进步。'},
+    weeks:[
+      {n:'W1',t:'第 1–2 周 · 建立缺口',sub:'温和起步 · 别急着饿',li:['<b>训练：</b>力量 3 次/周 + 中低强度有氧 2 次','<b>饮食：</b>热量缺口 -300 kcal，蛋白拉到 2g/kg','<b>重点：</b>戒掉含糖饮料和夜宵，这一步就能省下大量热量']},
+      {n:'W2',t:'第 3–6 周 · 提高消耗',sub:'加大活动量 · 保住肌肉',li:['<b>训练：</b>力量维持重量不降，有氧加到每周 3 次、每次 30 分钟','<b>饮食：</b>缺口 -400~500 kcal，碳水围绕训练时间分配','<b>重点：</b>每天走路 8000–10000 步，日常消耗很关键']},
+      {n:'W3',t:'第 7–10 周 · 突破平台',sub:'应对停滞 · 调整策略',li:['<b>训练：</b>体重不降时，先检查热量记录是否准确，再微调有氧','<b>饮食：</b>可安排 1 天高碳日（维持热量）缓解疲劳','<b>重点：</b>睡眠和压力会直接影响皮质醇，别熬太狠']},
+      {n:'W4',t:'第 11–12 周 · 巩固成果',sub:'缓慢回归 · 防止反弹',li:['<b>训练：</b>保持力量训练频率，不要因为瘦了就停练','<b>饮食：</b>热量逐步回到维持水平，每周加 100–200 kcal','<b>重点：</b>养成长期能坚持的吃法，而不是短期极端节食']}
+    ],
+    tip:'💡 减脂最大的坑是"越快越好"。掉秤太快往往掉的是肌肉和水，基础代谢下降后更容易反弹。每周减 0.5–1% 体重，才是能守住的速度。'
+  }
+};
+
+function renderChallenge(kind){
+  const c=CHALLENGES[kind],cut=(kind==='cut');
+  $('#'+kind+'Goal').innerHTML=c.goal.map(g=>`<div class="gi"><div class="v">${g[0]}</div><div class="k">${g[1]}</div></div>`).join('');
+  $('#'+kind+'Aside').innerHTML=`
+    <div class="cover"><img src="${c.aside.img}" alt=""><span class="tag">${c.aside.tag}</span></div>
+    <div class="ab"><h3>${c.aside.name}</h3><p>${c.aside.desc}</p>
+      <div class="ch-progress"><div class="lb"><span>打卡进度</span><span id="${kind}ProgTxt">0 / 84 天</span></div><div class="ch-bar"><i id="${kind}ProgBar" style="width:0%"></i></div></div>
+      <button class="ch-check" id="${kind}Check">✓ 今日打卡</button>
+    </div>`;
+  $('#'+kind+'Weeks').innerHTML=c.weeks.map(w=>`<div class="ch-card ${cut?'cut':''}"><div class="wk">${w.n}</div><div><h4>${w.t}</h4><div class="meta">${w.sub}</div><ul>${w.li.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+  $('#'+kind+'Tip').innerHTML=c.tip;
+  updateChallengeProgress(kind);
+}
+function updateChallengeProgress(kind){
+  const done=challengeDays(kind).length,total=84;
+  const pct=Math.min(100,Math.round(done/total*100));
+  const bar=document.getElementById(kind+'ProgBar'),txt=document.getElementById(kind+'ProgTxt');
+  if(bar)bar.style.width=pct+'%';
+  if(txt)txt.textContent=done+' / '+total+' 天';
+  const btn=document.getElementById(kind+'Check');
+  if(btn)btn.classList.toggle('done',checkedToday(kind));
+}
+function challengeDays(kind){
+  try{return JSON.parse(localStorage.getItem('jdt_chal_'+kind)||'[]');}catch(e){return [];}
+}
+function checkedToday(kind){
+  const d=new Date();const s=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  return challengeDays(kind).includes(s);
+}
+function doCheck(kind){
+  const d=new Date();const s=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const days=challengeDays(kind);
+  if(days.includes(s)){toast('今天已经打过卡啦，明天继续 💪');return;}
+  days.push(s);
+  try{localStorage.setItem('jdt_chal_'+kind,JSON.stringify(days));}catch(e){}
+  updateChallengeProgress(kind);
+  toast('打卡成功！已坚持 '+days.length+' 天，继续保持 🔥');
+}
+
+/* ==================== 肌肉解剖 ==================== */
+/* x/y 为床图上热点百分比坐标（依据 1024x1536 底图实测定位） */
+const MUSCLES={
+  front:[
+    {id:'chest',name:'胸大肌',en:'Pectoralis Major',x:40,y:26.5,desc:'胸口两块最显眼的肌肉，负责把胳膊往身体前方推、往中间夹。卧推、俯卧撑练的就是它。',func:'肩关节水平内收、屈曲、内旋。简单说：推东西、抱东西都靠它。',acts:['杠铃/哑铃卧推','俯卧撑','双杠臂屈伸','哑铃飞鸟'],tip:'练胸别只推——下斜、上斜、飞鸟搭配练，胸型才立体。推的时候肩胛骨要收紧下沉。'},
+    {id:'deltoid',name:'三角肌',en:'Deltoid',x:30,y:23,desc:'包在肩膀外面的一圈肌肉，分前束、中束、后束三块，决定了肩宽和肩部线条。',func:'前束管前抬，中束管侧抬，后束管后抬。三个方向都要练，肩膀才圆润不失衡。',acts:['哑铃侧平举','推举','前平举','俯身反向飞鸟'],tip:'很多人前束练太多、后束练太少，容易圆肩。记住：每练 2 组推，配 1 组后束。'},
+    {id:'biceps',name:'肱二头肌',en:'Biceps Brachii',x:26,y:37,desc:'上臂前侧那块"鼓起来"的肌肉，是很多人最想练的部位。弯举时最明显。',func:'肘关节屈曲、前臂旋后。就是把小手往上弯、把掌心转向自己。',acts:['哑铃弯举','杠铃弯举','锤式弯举','引体向上'],tip:'弯举时大臂别晃、别借腰使劲。慢点放下来（离心阶段）比猛举上去更能长肌肉。'},
+    {id:'abs',name:'腹直肌',en:'Rectus Abdominis',x:50,y:40,desc:'就是常说的"六块腹肌"（其实是八块），位于腹部正中，每个人天生形状不同。',func:'脊柱屈曲、稳定核心。卷腹、仰卧起坐能练到，但腹肌更多是靠体脂低才显出来。',acts:['卷腹','平板支撑','悬垂举腿','死虫'],tip:'腹肌是"练出来 + 减出来"的组合。体脂降到 15% 以下，腹肌线条才开始明显。别只狂做卷腹。'},
+    {id:'quads',name:'股四头肌',en:'Quadriceps',x:43,y:58,desc:'大腿前侧的四块肌肉，是人体最大、最有力量的肌群之一，负责站起来和跳跃。',func:'膝关节伸直、髋关节屈曲。深蹲起身、上楼梯主要靠它发力。',acts:['深蹲','腿举','箭步蹲','腿屈伸'],tip:'练腿别怕酸。深蹲下蹲时膝盖方向跟脚尖一致，别内扣，保护好膝关节。'},
+    {id:'calf',name:'小腿三头肌',en:'Triceps Surae',x:44,y:78,desc:'小腿后侧那块"腓肠肌 + 比目鱼肌"，决定小腿线条，走路、踮脚都靠它。',func:'踝关节跖屈（脚尖往下踩）。踮脚尖这个动作就是在练它。',acts:['站姿提踵','坐姿提踵','跳绳','爬坡走'],tip:'小腿是"慢肌"为主，需要高次数（15–25 次）和顶峰收缩。提踵时踮到最高停 1 秒再下。'}
+  ],
+  back:[
+    {id:'traps',name:'斜方肌',en:'Trapezius',x:50,y:19,desc:'从脖子到上背、肩膀的三角形大肌肉，分上中下三束，负责耸肩和稳定肩胛骨。',func:'上束耸肩、中束夹紧肩胛、下束下沉肩胛。久坐族上束紧、下束弱，容易脖子前倾。',acts:['耸肩','面拉','俯身 Y 字抬起','农夫行走'],tip:'别只练耸肩！多做面拉和下束训练，能改善圆肩驼背，让体态更挺拔。'},
+    {id:'lats',name:'背阔肌',en:'Latissimus Dorsi',x:40,y:30,desc:'覆盖整个后背两侧的大扇形肌肉，是"倒三角身材"的关键，让背看起来又宽又厚。',func:'肩关节内收、后伸、内旋。往下拉、往后拉的动作都能练到，比如引体向上、划船。',acts:['引体向上','高位下拉','杠铃划船','坐姿划船'],tip:'练背要"用背带手"，先沉肩再拉肘，别光用手臂硬拽。感受腋下肌肉发力才对。'},
+    {id:'triceps',name:'肱三头肌',en:'Triceps Brachii',x:27,y:34,desc:'上臂后侧的肌肉，占手臂围度的三分之二。想胳膊粗，练三头比练二头更重要。',func:'肘关节伸直。就是把弯曲的手臂伸直，撑起身体时也靠它，比如俯卧撑、双杠臂屈伸。',acts:['绳索下压','窄距卧推','双杠臂屈伸','哑铃颈后臂屈伸'],tip:'三头占手臂大部分。想要胳膊粗，把下压和过头动作搭配练，注意大臂夹紧不晃。'},
+    {id:'glutes',name:'臀大肌',en:'Gluteus Maximus',x:43,y:47,desc:'人体最大、最有力的一块肌肉，负责髋部伸展。臀练好了，走路更有力、体态更好看。',func:'髋关节后伸、外旋。起身、上楼、后踢腿都靠它发力，是身体的"发动机"。',acts:['臀桥','硬拉','臀推','保加利亚分腿蹲'],tip:'很多人深蹲练腿却"臀肌失忆"。多练臀桥和臀推，练的时候主动夹紧屁股，感受臀部发力。'},
+    {id:'hamstrings',name:'腘绳肌',en:'Hamstrings',x:43,y:59,desc:'大腿后侧的三块肌肉，和股四头肌是一对。跑得快、跳得高都靠它，也最容易被忽略。',func:'膝关节屈曲、髋关节后伸。小腿往后勾、身体往前俯身起身都靠它。',acts:['罗马尼亚硬拉','腿弯举','早安式','单腿硬拉'],tip:'腿后侧一定要练，能平衡前后侧力量、保护膝盖。罗马尼亚硬拉是首选，感受大腿后侧拉伸。'},
+    {id:'calfBack',name:'小腿三头肌',en:'Triceps Surae',x:44,y:77,desc:'小腿后侧的腓肠肌和比目鱼肌，背面看最明显。走路、跑步、踮脚都靠它发力。',func:'踝关节跖屈。踮脚尖、蹬地起跳都靠它，是小腿最粗壮的肌群。',acts:['站姿提踵','坐姿提踵','跳绳','爬坡走'],tip:'提踵到最高点停 1 秒再慢慢放下，慢肌纤维需要高次数刺激，每组 15–25 次。'}
+  ]
+};
+let anaSide='front',anaSel='chest';
+function renderAnatomy(){
+  const list=MUSCLES[anaSide];
+  if(!list.find(m=>m.id===anaSel))anaSel=list[0].id;
+  const img=anaSide==='front'?'images/anatomy-front.png':'images/anatomy-back.png';
+  const spots=list.map((m,i)=>`<button class="ana-hot ${m.id===anaSel?'sel':''}" data-muscle="${m.id}" style="left:${m.x}%;top:${m.y}%" aria-label="${m.name}"><span>${i+1}</span><span class="lbl">${m.name}</span></button>`).join('');
+  $('#anaSvg').innerHTML=`<div class="ana-stage"><img src="${img}" alt="${anaSide==='front'?'正面':'背面'}人体肌肉解剖图">${spots}</div>`;
+  $('#anaSwitch').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.side===anaSide));
+  const m=list.find(x=>x.id===anaSel);
+  $('#anaInfo').innerHTML=`<div class="tag">${anaSide==='front'?'正面':'背面'} · 肌群详情</div><h3>${m.name}</h3><div class="en">${m.en}</div>
+    <div class="desc">${m.desc}</div>
+    <div class="blk"><div class="bt">主要作用</div><div class="bc">${m.func}</div></div>
+    <div class="blk"><div class="bt">对应训练动作</div><div class="ana-chips">${m.acts.map(a=>`<span>${a}</span>`).join('')}</div></div>
+    <div class="blk"><div class="bt">训练要点</div><div class="bc">${m.tip}</div></div>`;
+}
+
+/* ==================== 伤病避雷 ==================== */
+const REDLINES=[
+  {t:'深蹲时膝盖内扣',bad:'下蹲时两膝往中间靠，甚至鞋跟离地。',cons:'膝关节外侧半月板磨损、韧带受力异常',good:'膝盖方向与脚尖一致，蹲到能控制的最低点，重心踩实全脚掌。'},
+  {t:'硬拉 / 划船时弓腰',bad:'弯腰搬重物，脊柱像"虾米"一样弯着发力。',cons:'腰椎间盘突出急性发作的高危动作',good:'背部挺直、髋部后移，用腿蹬地起身，重量贴近身体。'},
+  {t:'卧推时腰部过度反弓',bad:'为了"挺胸"把腰拱得很高，屁股离凳。',cons:'腰椎过度伸展、下背疼痛',good:'肩胛收紧下沉，腰背保持自然弧度，臀部贴凳，脚踩实地面。'},
+  {t:'颈后下拉 / 颈后推举',bad:'把杠铃拉到脖子后面，颈椎前屈去够。',cons:'颈椎受压、肩袖撞击风险高',good:'改为颈前下拉/推举，动作全程在视线前方，避免颈椎代偿。'},
+  {t:'弯举 / 划船全身甩',bad:'用腰和身体惯性把重量"晃"起来。',cons:'下背扭伤、目标肌肉没练到还容易受伤',good:'大臂固定，只用目标肌群发力，慢起慢放，宁可减重量。'},
+  {t:'大重量不做热身',bad:'上来就上最大重量，冷启动直接干。',cons:'肌肉拉伤、关节软组织损伤',good:'先 5–10 分钟热身 + 2–3 组递增空杆/轻重量，再上正式组。'},
+  {t:'力竭时硬撑不保护',bad:'卧推失败时没保护架也没人保护，杠铃砸胸口。',cons:'压伤、窒息等严重意外',good:'大重量卧推务必用保护架或找保护者，学会安全脱杠。'},
+  {t:'带伤硬练不休息',bad:'肩/腰已经疼了还照练不误，觉得"忍忍就过去"。',cons:'小伤拖成慢性损伤，越练越糟',good:'疼痛即停，改练不痛的部位，必要时就医，康复后再循序渐进。'}
+];
+const INJURIES=[
+  {em:'🦴',t:'腰',cause:'<b>原因：</b>弓腰搬重物、体囊肿胀时硬拉、核心太弱。',prev:'<b>预防：</b>学会髋铰链动作模式，加强核心（平板、死虫），重量贴近身体。'},
+  {em:'💪',t:'肩',cause:'<b>原因：</b>颈后推举、卧推肩胛不稳定、后束薄弱导致撞击。',prev:'<b>预防：</b>推类动作肩胛下沉收紧，多练面拉和外旋，控制训练容量。'},
+  {em:'🦵',t:'膝',cause:'<b>原因：</b>深蹲膝盖内扣、体重过大、股四头/臀肌力量不足。',prev:'<b>预防：</b>膝盖对齐脚尖，循序渐进加重量，加强臀中肌和股四头肌。'},
+  {em:'✋',t:'腕',cause:'<b>原因：</b>卧推手腕过度后折、握距不当、撑地姿势错误。',prev:'<b>预防：</b>手腕保持中立位不折，用护腕，调整握法和器械握把。'}
+];
+function renderSafety(){
+  $('#redGrid').innerHTML=REDLINES.map((r,i)=>`<div class="red-card"><h4>红线 ${i+1} · ${r.t}</h4><div class="bad">✕ ${r.bad}</div><div class="cons">⚠ 后果：${r.cons}</div><div class="good"><b>✓ 正确做法：</b>${r.good}</div></div>`).join('');
+  $('#injGrid').innerHTML=INJURIES.map(j=>`<div class="inj-card"><div class="ih"><span class="em">${j.em}</span>${j.t}部</div><div class="cause">${j.cause}</div><div class="prev">${j.prev}</div></div>`).join('');
+}
+
+/* ==================== 娱乐补给 ==================== */
+const PLAYLISTS=[
+  {em:'🔥',t:'热身激活',sub:'训练前 5–10 分钟',bpm:'120–135 BPM',li:['<b>Eye of the Tiger</b> — Survivor','<b>Weak End</b> — 节奏渐强类','<b>Can\'t Hold Us</b> — Macklemore','<b>选曲逻辑：</b>从中速逐步加快，把心率带起来']},
+  {em:'🏋️',t:'力量大重量',sub:'主项 / 低次数冲重量',bpm:'130–150 BPM',li:['<b>Thunderstruck</b> — AC/DC','<b>Remember The Name</b> — Fort Minor','<b>Believer</b> — Imagine Dragons','<b>选曲逻辑：</b>强鼓点、鼓点稳，帮你卡节奏发力']},
+  {em:'🏃',t:'有氧燃脂',sub:'跑步 / 单车 / 划船',bpm:'150–170 BPM',li:['<b>Titanium</b> — David Guetta','<b>Levels</b> — Avicii','<b>Dispatch</b> — 电子舞曲类','<b>选曲逻辑：</b>节拍恒定，跟着步频跑不易累']},
+  {em:'🧘',t:'拉伸放松',sub:'训练后 / 睡前',bpm:'70–95 BPM',li:['<b>Weightless</b> — Marconi Union','<b>Sunset Lovers</b> — 轻音乐','<b>阳光空气</b> — 纯音乐类','<b>选曲逻辑：</b>慢节奏、无强鼓点，帮助降心率放松']}
+];
+const SUPPS=[
+  {em:'🥛',t:'乳清蛋白粉',level:'must',lv:'优先推荐',desc:'最基础、研究最充分的补剂。吃不够蛋白时用来补足缺口，帮助肌肉修复生长。',how:'<b>怎么用：</b>训练后或日常蛋白不够时，每次 1 勺（约 20–25g 蛋白），混水或牛奶都可以。',warn:''},
+  {em:'💪',t:'肌酸（一水肌酸）',level:'must',lv:'优先推荐',desc:'提升力量和高强度运动表现，增加肌肉储水，是性价比最高的补剂之一。安全性研究非常充分。',how:'<b>怎么用：</b>每天固定 3–5g，不用区分训练日，混进任何饮料都行，长期吃才有效。',warn:''},
+  {em:'🐟',t:'鱼油（Omega-3）',level:'rec',lv:'推荐',desc:'抗炎、护心血管、帮助关节恢复。平时鱼吃得少的人可以考虑。',how:'<b>怎么用：</b>按产品标注的 EPA+DHA 总量摄入，随餐服用吸收更好。',warn:''},
+  {em:'☀️',t:'维生素 D',level:'rec',lv:'推荐',desc:'室内工作、日晒少的人普遍缺乏。影响骨骼、免疫和肌肉功能。',how:'<b>怎么用：</b>建议先查血，按缺乏程度补充，一般每日 1000–2000 IU，随餐吃。',warn:''},
+  {em:'⚡',t:'氮泵（pre-workout）',level:'opt',lv:'可选',desc:'含咖啡因等成分，提升训练兴奋度和专注力。适合状态差的日子，但不是必需品。',how:'<b>怎么用：</b>训练前 20–30 分钟按说明服用，别在傍晚后吃以免影响睡眠。',warn:'<b>注意：</b>咖啡因敏感、高血压、心血管问题者慎用；建议周期性使用，别天天依赖。'},
+  {em:'🔀',t:'BCAA / 支链氨基酸',level:'opt',lv:'可选',desc:'蛋白粉吃够的人其实不太需要。空腹训练或长时间训练时可用来减少肌肉分解。',how:'<b>怎么用：</b>训练中或训练前后溶于水饮用，按产品说明剂量。',warn:'<b>注意：</b>日常蛋白已充足时，BCAA 的额外收益有限，优先把钱花在蛋白粉和肌酸上。'}
+];
+function renderFun(){
+  $('#plGrid').innerHTML=PLAYLISTS.map(p=>`<div class="pl-card"><div class="disc">${p.em}</div><div><h4>${p.t}</h4><div class="sub">${p.sub}</div><div class="bpm">${p.bpm}</div><ul>${p.li.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+  $('#supGrid').innerHTML=SUPPS.map(s=>`<div class="sup-card"><div class="sh"><h4><span class="em">${s.em}</span>${s.t}</h4><span class="level ${s.level}">${s.lv}</span></div><div class="desc">${s.desc}</div><div class="how">${s.how}</div>${s.warn?'<div class="warn">'+s.warn+'</div>':''}</div>`).join('');
+  $('#supNote').innerHTML='<b>一句话总结：</b>补品是"补充"，不是"捷径"。优先级应该是：<b>好好吃饭 > 睡够觉 > 练对 > 补剂</b>。蛋白粉和肌酸值得投入，其余按需选择。如有慢性病、在服药、孕期哺乳期，用补剂前请先咨询医生。';
+}
+
+function switchView(v){
+  const map={train:'viewTrain',bmi:'viewBmi',bulk:'viewBulk',cut:'viewCut',anatomy:'viewAnatomy',safety:'viewSafety',fun:'viewFun'};
+  Object.entries(map).forEach(([k,id])=>{const el=document.getElementById(id);if(el)el.hidden=(k!==v);});
+  $('#pageTabs').querySelectorAll('.ptab').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ 初始化 ============ */
+renderMotivation();renderParts();renderFavCount();renderResult();renderCarbs();
+renderChallenge('bulk');renderChallenge('cut');renderAnatomy();renderSafety();renderFun();
+</script>
+</body>
+</html>
